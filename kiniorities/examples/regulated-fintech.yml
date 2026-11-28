@@ -1,0 +1,18 @@
+# For a regulated business: compliance posture, governance and operational
+# honesty outrank ergonomics.
+kiniorities: "0.1"
+name: Regulated fintech
+rubric: "0.30.0"
+weights:
+  contract_quality: 20
+  contract_governance: 20
+  operational_transparency: 20
+  access_clarity: 15
+  developer_ergonomics: 10
+  discoverability: 5
+  agent_readiness: 10
+conditional:
+  regulatory: 2
+  open_source: 0.5
+floors:
+  operational_transparency: 40

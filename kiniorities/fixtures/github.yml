@@ -1,0 +1,107 @@
+# github -- provider record (api-search/providers/_providers/github.md), score + agent_readiness copied as a fixture.
+score:
+  composite: 85.0
+  band: exemplar
+  scored_at: '2026-11-21'
+  schema_version: 0.28.1
+  trend: flat
+  delta: 0.0
+  previous_composite: 85.0
+  composite_breakdown:
+    formula: base + sum(contribution), clamped to 0-100
+    base: 75.84
+    uncapped: 85.01
+    adjustments:
+    - facet: regulatory
+      weight: 0.15
+      score: 40.2
+      against: peer mean
+      mean: 15.1
+      contribution: 3.77
+    - facet: upsert
+      weight: 0.1
+      score: 61.1
+      against: peer mean
+      mean: 7.06
+      contribution: 5.4
+  facets:
+    discoverability: 71.7
+    contract_quality: 84.0
+    contract_governance: 31.8
+    operational_transparency: 95.2
+    developer_ergonomics: 74.4
+    access_clarity: 83.0
+  coverage:
+    artifact_dirs: 51
+    catalog_gap: 24.0
+    catalog_max: 115.0
+    catalog_earned: 91.0
+    catalog_earned_first_party: 24.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist
+      could add with no action by this provider, and it is NOT subtracted from the
+      composite above. It is our backlog EXCEPT where this provider already did the
+      work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party
+      how much of that came from artifacts the provider published rather than ones
+      we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole
+      share: only ~40 of the rubric''s 113 checks carry a provenance class at all,
+      so a check we cannot attribute counts toward neither side. Read it as "at least
+      this much was theirs", never as "the rest was ours".'
+  regulatory:
+    applies: true
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 40.2
+    matched_via: fallback
+  upsert:
+    applies: true
+    score: 61.1
+  jurisdiction:
+    countries:
+    - united-states
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the
+      tags on its profile. NOT a legal determination of domicile or regulatory scope,
+      and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  provenance:
+    mcp: first-party
+    skills: derived
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      total: 315
+      derived: 0
+      marker_coverage: 0.0
+      callable: 100.0
+agent_readiness:
+  score: 62.4
+  band: agent-ready
+  band_gated_from: agent-native
+  scored_at: '2026-11-21'
+  schema_version: '0.2'
+  dimensions:
+    spec_presence: true
+    agentic_access: derived
+    reversibility_documented: verified
+    mcp_server: verified
+    auth_clarity: served
+    idempotency: false
+    error_semantics: verified
+    openapi_examples: verified
+    rate_limit_signal: verified
+    event_surface_described: true
+    agent_skills: derived
+    well_known_catalog: false
+    consent_identity: false
+    agent_card: false
+    dry_run_mode: false
+    delegated_identity: served
+    protected_resource_metadata: verified
+    dynamic_client_registration: false
+    agentic_commerce: false
+    pagination_ratio: partial
+    operation_distinctiveness: distinct
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    dns_aid_index: na
+    markdown_negotiation: true
+

@@ -1,0 +1,18 @@
+# The Kin Score itself, written as Kiniorities. Applying this file reproduces
+# every provider's published composite exactly -- it is the test that the
+# reference scorer and the rubric agree.
+kiniorities: "0.1"
+name: Kin Score (default)
+rubric: "0.30.0"
+weights:
+  discoverability: 10
+  contract_quality: 25
+  contract_governance: 12
+  operational_transparency: 13
+  developer_ergonomics: 20
+  access_clarity: 20
+  agent_readiness: 0
+conditional:
+  regulatory: 1
+  open_source: 1
+  upsert: 1

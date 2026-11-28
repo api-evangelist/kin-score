@@ -1,0 +1,94 @@
+# arena-ai -- provider record (api-search/providers/_providers/arena-ai.md), score + agent_readiness copied as a fixture.
+score:
+  composite: 10.1
+  band: minimal
+  scored_at: '2026-11-21'
+  schema_version: 0.28.1
+  trend: flat
+  delta: 0.0
+  previous_composite: 10.1
+  composite_breakdown:
+    formula: base + sum(contribution), clamped to 0-100
+    base: 11.26
+    uncapped: 10.09
+    adjustments:
+    - facet: regulatory
+      weight: 0.15
+      score: 7.3
+      against: peer mean
+      mean: 15.1
+      contribution: -1.17
+  facets:
+    discoverability: 48.2
+    contract_quality: 0.0
+    contract_governance: 0.0
+    operational_transparency: 0.0
+    developer_ergonomics: 2.4
+    access_clarity: 29.8
+  coverage:
+    artifact_dirs: 9
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist
+      could add with no action by this provider, and it is NOT subtracted from the
+      composite above. It is our backlog EXCEPT where this provider already did the
+      work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party
+      how much of that came from artifacts the provider published rather than ones
+      we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole
+      share: only ~40 of the rubric''s 113 checks carry a provenance class at all,
+      so a check we cannot attribute counts toward neither side. Read it as "at least
+      this much was theirs", never as "the rest was ours".'
+  regulatory:
+    applies: true
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+    matched_via: fallback
+  upsert:
+    applies: false
+    reason: no_specs
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same
+      fact as measured-empty, so this is absent rather than zero.'
+  jurisdiction:
+    countries:
+    - united-states
+    regions:
+    - north-america
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the
+      tags on its profile. NOT a legal determination of domicile or regulatory scope,
+      and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+agent_readiness:
+  score: 0.0
+  band: human-only
+  scored_at: '2026-11-21'
+  schema_version: '0.2'
+  dimensions:
+    spec_presence: false
+    agentic_access: false
+    reversibility_documented: false
+    mcp_server: false
+    auth_clarity: false
+    idempotency: false
+    error_semantics: false
+    openapi_examples: false
+    rate_limit_signal: false
+    event_surface_described: false
+    agent_skills: false
+    well_known_catalog: false
+    consent_identity: false
+    agent_card: false
+    dry_run_mode: false
+    delegated_identity: false
+    protected_resource_metadata: false
+    dynamic_client_registration: false
+    agentic_commerce: false
+    pagination_ratio: na
+    operation_distinctiveness: na
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    dns_aid_index: na
+    markdown_negotiation: na
+

@@ -1,0 +1,19 @@
+# For someone wiring APIs into agents: can a machine find it, sign up,
+# authenticate, and act without a human in the loop?
+kiniorities: "0.1"
+name: Agent builder
+rubric: "0.30.0"
+weights:
+  agent_readiness: 30
+  access_clarity: 25
+  contract_quality: 20
+  discoverability: 10
+  developer_ergonomics: 10
+  operational_transparency: 5
+  contract_governance: 0
+conditional:
+  regulatory: 1
+  open_source: 0
+  upsert: 1
+floors:
+  agent_readiness: 30
