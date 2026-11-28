@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/api-evangelist/kin-score/schema/kiniorities.schema.json",
+  "title": "Kiniorities",
+  "description": "Your priorities over the Kin Score: relative weights for each Kin Score facet plus Agent Readiness, multipliers for the conditional facets, and optional floors. Applied to a provider's published score block it yields that provider's Kiniority -- the Kin Score as you weigh it. kiniorities 0.1.",
+  "type": "object",
+  "required": ["kiniorities", "rubric"],
+  "additionalProperties": false,
+  "$defs": {
+    "baseFacet": {
+      "type": "string",
+      "enum": ["discoverability", "contract_quality", "contract_governance", "operational_transparency", "developer_ergonomics", "access_clarity", "agent_readiness"]
+    },
+    "conditionalFacet": {
+      "type": "string",
+      "enum": ["regulatory", "open_source", "upsert"]
+    }
+  },
+  "properties": {
+    "kiniorities": { "const": "0.1", "description": "Version of this format." },
+    "name": { "type": "string", "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 1000 },
+    "rubric": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
+      "description": "The Kin Score rubric version these weights were written against. A scorer applying them to a block scored under a different rubric reports the mismatch and maps renamed facets; facets added since take their rubric proportion."
+    },
+    "weights": {
+      "type": "object",
+      "description": "Relative weights over the six base facets and agent_readiness. Any non-negative numbers; the scorer renormalizes them to sum to 1. 0 means ignore. Facets left out take the rubric's default proportion.",
+      "propertyNames": { "$ref": "#/$defs/baseFacet" },
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "conditional": {
+      "type": "object",
+      "description": "Multipliers on each conditional facet's rubric weight: 1 = as the rubric, 0 = ignore, 2 = double. A multiplier never makes a facet apply -- it only changes how much it counts where the rubric says it applies. The combined conditional share is capped at 0.5.",
+      "propertyNames": { "$ref": "#/$defs/conditionalFacet" },
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 3 }
+    },
+    "floors": {
+      "type": "object",
+      "description": "Hard minimums, 0-100. A provider below any floor is excluded, not down-weighted. A conditional floor only applies where that facet applies.",
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/baseFacet" }, { "$ref": "#/$defs/conditionalFacet" }, { "const": "composite" }] },
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 }
+    }
+  }
+}

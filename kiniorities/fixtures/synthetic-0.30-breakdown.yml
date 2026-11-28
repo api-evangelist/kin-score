@@ -1,0 +1,37 @@
+# SYNTHETIC -- not a real provider. The 0.28+ provider-record shape, with a
+# composite_breakdown, so the reader's main path has a fixture. Numbers are
+# arithmetic-consistent with rubric 0.30.0 (base 62.90; regulatory against
+# payments 19.5; upsert against 7.06).
+score:
+  composite: 65.3
+  band: exemplar
+  schema_version: '0.30.0'
+  facets:
+    discoverability: 50.0
+    contract_quality: 70.0
+    contract_governance: 30.0
+    governance: 30.0
+    operational_transparency: 60.0
+    developer_ergonomics: 80.0
+    access_clarity: 65.0
+    commercial_clarity: 65.0
+  composite_breakdown:
+    formula: base + sum(contribution), clamped to 0-100
+    base: 62.90
+    uncapped: 65.27
+    adjustments:
+    - facet: regulatory
+      weight: 0.15
+      score: 40.0
+      against: peer mean
+      mean: 19.5
+      contribution: +3.08
+    - facet: upsert
+      weight: 0.1
+      score: 0.0
+      against: peer mean
+      mean: 7.06
+      contribution: -0.71
+agent_readiness:
+  score: 45.0
+  band: agent-ready
