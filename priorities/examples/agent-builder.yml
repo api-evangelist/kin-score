@@ -1,6 +1,6 @@
 # For someone wiring APIs into agents: can a machine find it, sign up,
 # authenticate, and act without a human in the loop?
-kiniorities: "0.1"
+priorities: "0.1"
 name: Agent builder
 rubric: "0.30.0"
 weights:

@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/api-evangelist/kin-score/schema/kiniorities.schema.json",
-  "title": "Kiniorities",
-  "description": "Your priorities over the Kin Score: relative weights for each Kin Score facet plus Agent Readiness, multipliers for the conditional facets, and optional floors. Applied to a provider's published score block it yields that provider's Kiniority -- the Kin Score as you weigh it. kiniorities 0.1.",
+  "$id": "https://github.com/api-evangelist/kin-score/schema/priorities.schema.json",
+  "title": "Priorities",
+  "description": "Your priorities over the Kin Score: relative weights for each Kin Score facet plus Agent Readiness, multipliers for the conditional facets, and optional floors. Applied to a provider's published score block it yields that provider's priority score -- the Kin Score as you weigh it. priorities 0.1.",
   "type": "object",
-  "required": ["kiniorities", "rubric"],
+  "required": ["priorities", "rubric"],
   "additionalProperties": false,
   "$defs": {
     "baseFacet": {
@@ -17,7 +17,7 @@
     }
   },
   "properties": {
-    "kiniorities": { "const": "0.1", "description": "Version of this format." },
+    "priorities": { "const": "0.1", "description": "Version of this format." },
     "name": { "type": "string", "maxLength": 120 },
     "description": { "type": "string", "maxLength": 1000 },
     "rubric": {

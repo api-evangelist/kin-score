@@ -1,6 +1,6 @@
 # For one developer shipping on a weekend: clear pricing, a sandbox, good docs.
 # Facets left out take the rubric's proportions (see README, "Missing facets").
-kiniorities: "0.1"
+priorities: "0.1"
 name: Indie developer
 rubric: "0.30.0"
 weights:
