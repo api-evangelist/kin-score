@@ -1,7 +1,7 @@
-# The Kin Score itself, written as Kiniorities. Applying this file reproduces
+# The Kin Score itself, written as Priorities. Applying this file reproduces
 # every provider's published composite exactly -- it is the test that the
 # reference scorer and the rubric agree.
-kiniorities: "0.1"
+priorities: "0.1"
 name: Kin Score (default)
 rubric: "0.30.0"
 weights:

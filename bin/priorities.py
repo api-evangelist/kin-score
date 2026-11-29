@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reference scorer for Kiniorities -- the Kin Score as you weigh it.
+"""Reference scorer for Priorities -- the Kin Score as you weigh it.
 
-Applies a Kiniorities file to one or more published Kin Score blocks and prints
-each provider's Kiniority, the published composite beside it, why they differ,
+Applies a Priorities file to one or more published Kin Score blocks and prints
+each provider's priority score, the published composite beside it, why they differ,
 and whether a floor excludes it. Read-only: it writes nothing anywhere.
 
-    bin/kiniorities.py kiniorities/examples/agent-builder.yml block.yml [block.yml ...]
-    bin/kiniorities.py --check            # every example + fixture; kin-score.yml must reproduce
+    bin/priorities.py priorities/examples/agent-builder.yml block.yml [block.yml ...]
+    bin/priorities.py --check            # every example + fixture; kin-score.yml must reproduce
 
 A block is the provider record's `score:` + `agent_readiness:` (YAML or JSON).
 
@@ -15,7 +15,7 @@ The arithmetic is the scorer's own (api-search/signals/score.rb, composite):
     composite = base + sum(w_c * (x_c - against_c)),  clamped to 0-100
 
 where against_c is the conditional facet's peer mean when the rubric re-centres it,
-otherwise base. Kiniorities change exactly two things: the weights inside `base`
+otherwise base. Priorities change exactly two things: the weights inside `base`
 (and may add agent_readiness to it), and a multiplier on each w_c. Which conditional
 facets APPLY is read from the block's composite_breakdown, never decided here.
 """
@@ -59,7 +59,7 @@ def base_weights(k, rub):
     raw = {f: given.get(f, rw[f] * scale) for f in POOL}
     total = sum(raw.values())
     if total <= 0:
-        sys.exit("every weight is 0: a Kiniorities file has to care about something")
+        sys.exit("every weight is 0: a Priorities file has to care about something")
     return {f: v / total for f, v in raw.items()}
 
 
@@ -101,13 +101,13 @@ def legacy_adjustments(score, rub):
              "score": reg["score"], "mean": mean}]
 
 
-def kiniority(k, block):
+def priority_score(k, block):
     block, _ = normalize_block(block)
     score = block.get("score") or {}
     notes = []
     scored_under = str(score.get("schema_version", "") or k["rubric"])
     if scored_under != str(k["rubric"]):
-        notes.append(f"block scored under rubric {scored_under}, Kiniorities written for {k['rubric']}")
+        notes.append(f"block scored under rubric {scored_under}, Priorities written for {k['rubric']}")
     try:
         rub = rubric(scored_under)        # the block's own rubric: its weights reproduce its composite
     except SystemExit:
@@ -167,13 +167,13 @@ def kiniority(k, block):
         if v is not None and v < floor:          # a conditional floor binds only where it applies
             failed.append(f"{f} {v:.1f} < {floor}")
 
-    return {"kiniority": round(mine, 1), "kin_score": score.get("composite"),
+    return {"priority_score": round(mine, 1), "kin_score": score.get("composite"),
             "reproduced": round(reproduced, 1), "excluded": failed, "why": why, "notes": notes}
 
 
 def report(name, r):
-    delta = r["kiniority"] - float(r["kin_score"]) if r["kin_score"] is not None else 0
-    line = f"{name:28} kiniority {r['kiniority']:5.1f}  kin score {r['kin_score']}  ({delta:+.1f})"
+    delta = r["priority_score"] - float(r["kin_score"]) if r["kin_score"] is not None else 0
+    line = f"{name:28} priority_score {r['priority_score']:5.1f}  kin score {r['kin_score']}  ({delta:+.1f})"
     if r["excluded"]:
         line += "  EXCLUDED: " + "; ".join(r["excluded"])
     print(line)
@@ -184,22 +184,22 @@ def report(name, r):
 
 
 def check():
-    fixtures = sorted((ROOT / "kiniorities" / "fixtures").glob("*.yml"))
-    examples = sorted((ROOT / "kiniorities" / "examples").glob("*.yml"))
+    fixtures = sorted((ROOT / "priorities" / "fixtures").glob("*.yml"))
+    examples = sorted((ROOT / "priorities" / "examples").glob("*.yml"))
     bad = 0
     for ex in examples:
         k = load(ex)
         print(f"\n== {k.get('name', ex.stem)}")
         for fx in fixtures:
-            r = kiniority(k, load(fx))
+            r = priority_score(k, load(fx))
             report(fx.stem, r)
             if r["kin_score"] is not None and abs(r["reproduced"] - float(r["kin_score"])) > 0.1:
                 print(f"  FAIL: rubric arithmetic gives {r['reproduced']}, block says {r['kin_score']}")
                 bad += 1
-            if ex.stem == "kin-score" and abs(r["kiniority"] - float(r["kin_score"])) > 0.1:
-                print(f"  FAIL: the default Kiniorities must reproduce the Kin Score")
+            if ex.stem == "kin-score" and abs(r["priority_score"] - float(r["kin_score"])) > 0.1:
+                print(f"  FAIL: the default Priorities must reproduce the Kin Score")
                 bad += 1
-    print(f"\n{'FAIL' if bad else 'ok'}: {len(examples)} kiniorities x {len(fixtures)} blocks, {bad} failures")
+    print(f"\n{'FAIL' if bad else 'ok'}: {len(examples)} priorities x {len(fixtures)} blocks, {bad} failures")
     return 1 if bad else 0
 
 
@@ -211,7 +211,7 @@ def main(argv):
         return 2
     k = load(argv[0])
     for path in argv[1:]:
-        report(Path(path).stem, kiniority(k, load(path)))
+        report(Path(path).stem, priority_score(k, load(path)))
     return 0
 
 

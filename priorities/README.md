@@ -1,4 +1,4 @@
-# Kiniorities
+# Priorities
 
 **The Kin Score, weighed by what you care about.**
 
@@ -8,18 +8,18 @@ rating has to mean the same thing to every reader.
 
 The people choosing an API don't all care about the same things. An agent builder cares most about
 access and Agent Readiness. A regulated fintech cares most about governance and regulatory posture.
-A weekend developer cares most about pricing clarity and docs. **Kiniorities** are those priorities
-written down: one small open file that re-weights the Kin Score's own facets. Applied to a provider,
-it gives that provider's **Kiniority**: the Kin Score as you weigh it.
+A weekend developer cares most about pricing clarity and docs. A **Priorities** file writes those
+down: one small open file that re-weights the Kin Score's own facets. Applied to a provider, it gives
+that provider's **priority score**: the Kin Score as you weigh it.
 
-A Kiniority is never the Kin Score. It is computed from the same published facets with your weights,
+A Priority score is never the Kin Score. It is computed from the same published facets with your weights,
 and shown *beside* the Kin Score, never in place of it. Each provider still has one Kin Score.
-Each reader gets a Kiniority.
+Each reader gets their own priority score.
 
 ## The file
 
 ```yaml
-kiniorities: "0.1"
+priorities: "0.1"
 name: Agent builder
 rubric: "0.30.0"
 weights:                 # relative -- any non-negative numbers, renormalized to 1
@@ -37,16 +37,16 @@ floors:                  # hard minimums -- below one, the provider is excluded
   agent_readiness: 30
 ```
 
-Schema: [`schema/kiniorities.schema.json`](../schema/kiniorities.schema.json).
+Schema: [`schema/priorities.schema.json`](../schema/priorities.schema.json).
 Presets: [`examples/`](examples/). [`kin-score.yml`](examples/kin-score.yml) is the Kin Score
-itself written as Kiniorities, and it must reproduce every published composite exactly.
+itself written as Priorities, and it must reproduce every published composite exactly.
 
 ### Rules
 
 - **Weights are relative.** Write `3` and `1`, not `0.75` and `0.25`. The scorer renormalizes, so
   no file is invalid just because its numbers don't add up.
 - **Agent Readiness sits beside the facets.** In the Kin Score, Agent Readiness is a separate score
-  and is never blended in. A Kiniority may blend it in, because it is your number and not the rating.
+  and is never blended in. A Priority score may blend it in, because it is your number and not the rating.
 - **Facets you leave out keep the rubric's proportions,** scaled to the units of the facets you did
   write. A file that only mentions three facets still scores the other three, in the same ratio the
   rubric uses. To ignore a facet, write `0`.
@@ -67,7 +67,7 @@ Exactly the scorer's own (`api-search/signals/score.rb`), with two things change
 
 ```
 kin score  = base   + Σ wc  · (xc − againstc)       base   = Σ rubric_wf · xf   (6 facets)
-kiniority  = base'  + Σ wc' · (xc − againstc')      base'  = Σ yours_f   · xf   (6 facets + agent_readiness)
+priority_score  = base'  + Σ wc' · (xc − againstc')      base'  = Σ yours_f   · xf   (6 facets + agent_readiness)
 
 wc'      = rubric_wc × your multiplier   (Σ capped at 0.5)
 againstc = the peer mean where the rubric re-centres the facet, otherwise base
@@ -82,25 +82,25 @@ whenever it does this.
 ## Reference scorer
 
 ```bash
-bin/kiniorities.py kiniorities/examples/agent-builder.yml path/to/score.yml [...]
-bin/kiniorities.py --check     # every preset × every fixture; the default must reproduce
+bin/priorities.py priorities/examples/agent-builder.yml path/to/score.yml [...]
+bin/priorities.py --check     # every preset × every fixture; the default must reproduce
 ```
 
-For each provider it prints the Kiniority, the Kin Score, the difference, the facets that caused it,
+For each provider it prints the priority score, the Kin Score, the difference, the facets that caused it,
 and any floor that excludes the provider. It is read-only and writes nothing.
 
-## Kiniorities on APIs.io
+## Priorities on APIs.io
 
-The format, the math and the reference scorer are open, and anyone can compute a Kiniority. APIs.io
+The format, the math and the reference scorer are open, and anyone can compute a priority score. APIs.io
 does the same calculation for you, live, across the whole catalog, as part of the **Understanding**
 plan:
 
-- **Your profile holds your Kiniorities and your Stack** (the APIs.json Stack document of the APIs your
+- **Your profile holds your Priorities and your Stack** (the APIs.json Stack document of the APIs your
   business depends on). Both are **private by default**, because a stack shows your dependencies.
 - **Search re-ranks by both.** After retrieval, the top candidates are re-ordered:
 
   ```
-  final = relevance × stack_boost × (0.7 + 0.3 × kiniority / 100)
+  final = relevance × stack_boost × (0.7 + 0.3 × priority_score / 100)
   ```
 
   `stack_boost` has three tiers: the API is in your stack, the provider is in your stack, or the API
@@ -108,16 +108,16 @@ plan:
   stack can't outrank a strong match from outside it. Floors filter results before ranking.
 - **Every re-ranked result says why:** "↑ in your stack", "↑ strong on access clarity (your
   priority)", "excluded: operational transparency below your floor of 40".
-- **Agents get the same ranking.** REST and MCP discovery tools accept `stack` and `kiniorities`,
+- **Agents get the same ranking.** REST and MCP discovery tools accept `stack` and `priorities`,
   inline or by profile reference, and use your saved profile when you pass neither. An inline file is
   applied to that one request and is never stored.
 
-Without the plan you can still see your Kiniority for any single provider (reading one provider is
+Without the plan you can still see your priority score for any single provider (reading one provider is
 free), and you can run the reference scorer yourself.
 
 ## Status
 
-`kiniorities: "0.1"`: draft. The format may change before 1.0. The `--check` fixtures are five real
+`priorities: "0.1"`: draft. The format may change before 1.0. The `--check` fixtures are five real
 provider records (Stripe, Twilio, GitHub, Plaid, Arena AI under rubric 0.28.1, taken from
 `api-search/providers/_providers/`, each with a `composite_breakdown`) and one block marked
 synthetic in the 0.30.0 shape. The default preset reproduces all six composites exactly.

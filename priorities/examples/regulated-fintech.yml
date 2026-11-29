@@ -1,6 +1,6 @@
 # For a regulated business: compliance posture, governance and operational
 # honesty outrank ergonomics.
-kiniorities: "0.1"
+priorities: "0.1"
 name: Regulated fintech
 rubric: "0.30.0"
 weights:
