@@ -27,6 +27,25 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.31.0 — 2026-12-06
+
+Three agent readiness dimensions read what providers already publish (roadmap#1215, #1216, #1217). No facet, check or
+composite weight changes, and no composite score moves.
+
+- **Pagination reads composed schemas** (roadmap#1215). A collection response or its cursor fields written as `allOf`
+  (a base envelope plus a page wrapper, each by `$ref`) was invisible to Pagination Ratio. `allOf` parts are now merged,
+  nested ones included, before the check. 103 providers with no visible collection GET now have one, and 60 of them
+  paginate at least part of it; of those already measured, 75 move up and 15 move down, because some of the newly
+  visible collections are not paginated. A boolean JSON schema (`true`) no longer raises.
+- **Declared no-auth is an answer** (roadmap#1216). A provider whose `authentication/` profile declares only
+  `type: none` was graded as if it had said nothing. Auth Clarity now grades it `open`, at full credit. Mixed schemes
+  keep the grade the other scheme earns. 116 providers move to `open`.
+- **A served `/.well-known/apis.json` counts** (roadmap#1217). Well-Known Catalog credited only RFC 9727 `api-catalog`.
+  A 200 from a host that is not a catch-all, whose body parses as an APIs.json index, now counts too. 22 providers gain it.
+
+Whole catalog, 0.30.0 vs 0.31.0 (52,406 rows): 331 providers move on agent readiness, 273 up (at most +7.7) and 58 down
+(at most -2.1, all pagination). 36 change agent band; 33 of them move up.
+
 ## 0.30.0 — 2026-11-26
 
 Which OAuth discovery document decides, where it may come from, and one new agent readiness dimension

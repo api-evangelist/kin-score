@@ -254,7 +254,7 @@ denominator.
 | | | *partial credit:* verified 1 · templated 0.6 · documented 0.4 · platform 0.25 |
 | **Agentic Access Contract** | 10 | Are operations classified by action-class, consequence and escalation? |
 | **Machine-Readable Auth** | 10 | Can auth be negotiated without reading prose? |
-| | | *partial credit:* bound 1 · served 0.9 · negotiable 0.75 · bearer 0.35 |
+| | | *partial credit:* bound 1 · open 1 · served 0.9 · negotiable 0.75 · bearer 0.35 |
 | **Idempotency** | 9 | Can an agent retry without double-charging a card? |
 | | | *partial credit:* verified 1 · documented 0.5 · derived 0.125 |
 | **Stable Error Semantics** | 8 | Can an agent branch on errors, or only on free text? |
@@ -508,7 +508,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.30.0** — published 2026-11-26.
+Current: **0.31.0** — published 2026-12-06.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on
