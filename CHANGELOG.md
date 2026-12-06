@@ -27,6 +27,28 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.32.0 — 2026-12-06
+
+Every artifact counts, payment challenges are measured weekly, keyless registration is read from the contract, and the
+open-source portfolio is scored (roadmap#1204, #1206, #1207, #1214, #1224-#1228, #1232).
+
+- **Every plan and rate-limit file counts** (roadmap#1204, kin-score#8). The largest count is read, not the first file's.
+  15 providers gain Access Clarity, 7 gain Operational Transparency; Xquik 83.1 -> 87.7.
+- **Payment challenges, x402 and MPP, measured weekly** (roadmap#1206, #1214, kin-score#10). Agentic Commerce reads the
+  newest weekly `probe-payment-challenges.py` run: the operations a provider's own OpenAPI marks as paid, every provider
+  whose spec names x402 / `x-payment-info` / MPP, and an MPP `WWW-Authenticate: Payment` challenge beside x402. Negative
+  control kept; nothing paid. 377 providers answered on 2026-12-06 (42 the week before); 350 gain the credit.
+- **Keyless registration from the contract** (roadmap#1207). A credential-issuing POST declaring `security: []` in the
+  provider's own OpenAPI earns Registration Without a Human at `documented` (0.5). 150 providers.
+- **The open-source portfolio** (roadmap#1224-#1228, #1232). Four `open_source` checks read the portfolio artifact:
+  install strings that resolve (8), consumer repos current (8), machine-readable licences (6), usable without the
+  platform (4). N/A without an assessment from the last 90 days; the delivery gate is unchanged. New additive agent
+  dimension **Open-Source Agent Tooling** (2 points, glyph slot 27): 26 providers.
+- **#1205 / kin-score#9** needed no change: 0.29.0 already made the OpenAPI version checks a ladder.
+
+Whole catalog vs 0.31.0 (52,406 rows, 9 data-drift providers excluded): composite 28 up / 5 down (at most +5.1 / -0.9);
+agent readiness 503 up / 0 down (at most +5.6); 45 agent-band promotions.
+
 ## 0.31.0 — 2026-12-06
 
 Three agent readiness dimensions read what providers already publish (roadmap#1215, #1216, #1217). No facet, check or
