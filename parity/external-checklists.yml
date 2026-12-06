@@ -8,16 +8,17 @@
 # `reviewed_for` must equal the newest rubric snapshot: bin/sync-rubric-docs.py --check fails otherwise, so a
 # release cannot ship without someone re-reading the scanner's list. DNS-AID sat in this list for weeks before
 # it reached the rubric (#1161); that is what this file exists to stop.
-reviewed_for: 0.30.0
-reviewed_on: '2026-11-26'
+reviewed_for: 0.31.0
+reviewed_on: '2026-12-06'
 checklists:
   - name: Cloudflare Is It Agent Ready
     url: https://isitagentready.com/
-    source_note: 22 checks, read from the page's "Customize which checks to run" list on 2026-11-20 (display names;
-      the page publishes no identifiers)
+    source_note: 23 checks, read from the page's "Customize which checks to run" list on 2026-12-06 (display names;
+      the page publishes no identifiers). New since 2026-11-20 -- Search for Agents.
     checks:
       - {check: robots.txt, status: measured, by: [probe-agent-docs.py robots], why: 'presence alone is not an agent signal; its Content-Signal / Content-Usage lines are scored under Content Signals'}
       - {check: Sitemap, status: excluded, why: a crawl aid for web pages, not an API or agent surface}
+      - {check: Search for Agents, status: todo, issue: 'roadmap#1164', why: 'new on the page 2026-12-06 under Content Accessibility; the page names it and describes nothing, so what it probes must be read before deciding scored / measured / excluded'}
       - {check: Link headers, status: todo, issue: 'roadmap#1164', why: 'RFC 8288 Link to an api-catalog (RFC 9727 allows it) is a legitimate discovery route; needs a probe before a decision'}
       - {check: DNS for AI Discovery (DNS-AID), status: scored, rubric: [dns_aid_index]}
       - {check: Markdown negotiation, status: scored, rubric: [markdown_negotiation]}

@@ -15,6 +15,13 @@ has shipped.
 
 ---
 
+## Status 2026-12-06 — 0.31.0: read what providers already publish
+
+Shipped: roadmap#1215, #1216, #1217 (see CHANGELOG). Parity review now names Search for Agents as a todo (roadmap#1164).
+Next:
+- **#1186 part 2** and **census documents on lapsed domains** carry over from 0.30.0.
+- **The agent-credit reader gap** carries over.
+
 ## Status 2026-11-26 — 0.30.0: which discovery document decides
 
 Shipped: roadmap#1185, #1187, #1188 and #1186 part 1 (see CHANGELOG). #1189 left measured-only.
