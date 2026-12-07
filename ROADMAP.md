@@ -15,6 +15,14 @@ has shipped.
 
 ---
 
+## Status 2026-12-07 — 0.33.0: the CLI as an agent surface
+
+Shipped: graded Agent-Drivable CLI dimension (slot 28) and cli_present 3 -> 4 (see CHANGELOG).
+Next:
+- **CLI re-capture coverage**: 232 exemplar providers carry v2 structured fields; ~1,100 CLIs still sit at the quarter
+  floor on thin v1 captures.
+- **`method: none` vs unprobed**: ~750 providers whose capture records no CLI take a miss while unprobed providers are N/A.
+
 ## Status 2026-12-06 — 0.32.0: every artifact, weekly payments, keyless registration, open source
 
 Shipped: roadmap#1204, #1206, #1207, #1214, #1224-#1227, #1232 (see CHANGELOG); #1205 was already fixed in 0.29.0.

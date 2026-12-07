@@ -27,6 +27,25 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.33.0 — 2026-12-07
+
+The command line is an agent surface.
+
+- **New agent readiness dimension, Agent-Drivable CLI** (8 points, glyph slot 28, graded by quarters). Read from the
+  provider's captured `cli/` artifact: installable from a package manager (2), non-interactive auth (2),
+  machine-readable output (2), a documented command surface (1), an MCP or agent mode (1). Structured capture fields
+  (`install_verified`, `auth.non_interactive`/`env_vars`, `output_formats`/`json_flag`, `agent.*`) are read first,
+  text second. A CLI known only from an `apis.yml` pointer earns the quarter floor. A capture recording that no CLI
+  exists is a miss; no capture and no pointer is N/A. The open-source portfolio is not read: Open-Source Agent
+  Tooling (0.32.0) already credits a registry-confirmed CLI repo.
+- **Weight:** below MCP Server (12), because a CLI needs a shell sandbox and a local install; above Agent Skills (5),
+  because a CLI executes where a skill only instructs.
+- **`cli_present` 3 -> 4 points**, level with `mcp_server_present`, also earned from a real `cli/` capture.
+
+Whole catalog vs 0.32.0 (39,078 rows): composite 2,394 up / 18,909 down (at most +1.9 / -0.4; the extra
+Developer Ergonomics point lands in every denominator); agent readiness 1,637 up / 1,535 down (+5.2 / -3.9; the
+downs are providers whose capture records no CLI); 272 composite and 151 agent band moves, all at band edges.
+
 ## 0.32.0 — 2026-12-06
 
 Every artifact counts, payment challenges are measured weekly, keyless registration is read from the contract, and the
