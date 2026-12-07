@@ -261,6 +261,8 @@ denominator.
 | | | *partial credit:* verified 1 · documented 0.5 · derived 0.125 |
 | **A2A Agent Card** | 8 | Is there an agent discovery manifest at the well-known path? |
 | | | *partial credit:* conformant 1 · near-conformant 0.6 · flavored 0.25 · invalid 0 |
+| **Agent-Drivable CLI** | 8 |  |
+| | | *partial credit:* full 1 · three_quarters 0.75 · half 0.5 · quarter 0.25 |
 | **Request/Response Examples** | 7 | Can an agent learn a payload shape before its first call? |
 | | | *partial credit:* verified 1 · partial 0.5 · documented 0.25 |
 | **Rate-Limit Signaling** | 7 | Does it surface live rate-limit state in response headers? |
@@ -294,9 +296,9 @@ denominator.
 | **Open-Source Agent Tooling** | 2 |  |
 | **Markdown Content Negotiation** | 1 |  |
 
-**27 dimensions, 163 points**, normalised to 0–100.
+**28 dimensions, 171 points**, normalised to 0–100.
 
-17 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+18 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -509,7 +511,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.32.0** — published 2026-12-06.
+Current: **0.33.0** — published 2026-12-07.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on
