@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extract } from './build-cards.mjs';
+import { extract, delistedSlugs } from './build-cards.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const GH = path.resolve(HERE, '../../..');
@@ -44,12 +44,25 @@ const have = new Set(
   fs.readdirSync(CARDS).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4)),
 );
 
+// A DELISTED provider is never indexed, whatever its page or a leftover PNG says. upload-cards.sh
+// already withdraws their PNGs against this registry (roadmap#1152), but this index was derived
+// only from frontmatter + dist/, so an index emitted before a takedown kept that company's score
+// in both sites' kin_cards.json (found 2026-12-07). A restricted company is UNRATED. Same
+// registry read, and the same refusal to run on an empty one.
+const delisted = delistedSlugs();
+if (!delisted.size) {
+  console.error('delisting registry read as EMPTY -- refusing to emit a card index');
+  process.exit(1);
+}
+
 const index = {};
 let skipped = 0;
+let withheld = 0;
 for (const file of fs.readdirSync(PROVIDERS)) {
   if (!file.endsWith('.md')) continue;
   const r = extract(path.join(PROVIDERS, file));
   if (!r) continue;
+  if (delisted.has(r.slug)) { withheld++; continue; }
   if (!have.has(r.slug)) { skipped++; continue; }
   index[r.slug] = { c: r.composite, b: r.band };
 }
@@ -57,7 +70,8 @@ for (const file of fs.readdirSync(PROVIDERS)) {
 const sorted = Object.fromEntries(Object.keys(index).sort().map((k) => [k, index[k]]));
 const json = JSON.stringify(sorted) + '\n';
 console.log(`indexed ${Object.keys(sorted).length} scored providers with a card` +
-            (skipped ? ` (${skipped} scored but no card on disk — they fall back to the site card)` : ''));
+            (skipped ? ` (${skipped} scored but no card on disk — they fall back to the site card)` : '') +
+            (withheld ? ` · ${withheld} delisted withheld` : ''));
 
 let stale = 0;
 for (const dest of [OUT, ...TARGETS]) {
