@@ -15,6 +15,15 @@ has shipped.
 
 ---
 
+## Status 2026-12-06 — 0.32.0: every artifact, weekly payments, keyless registration, open source
+
+Shipped: roadmap#1204, #1206, #1207, #1214, #1224-#1227, #1232 (see CHANGELOG); #1205 was already fixed in 0.29.0.
+Next:
+- **#1228 calibration**: portfolio points are provisional until the API Management cohort (~36 more) is assessed.
+- **Delegated identity without OAuth** (insumermodel-com#2, second half): whether Delegated User Identity and PRM should
+  be N/A for an API with no authorization server -- a rubric decision, not taken here.
+- **#1186 part 2**, **lapsed-domain census documents** and **the agent-credit reader gap** carry over.
+
 ## Status 2026-12-06 — 0.31.0: read what providers already publish
 
 Shipped: roadmap#1215, #1216, #1217 (see CHANGELOG). Parity review now names Search for Agents as a todo (roadmap#1164).

@@ -117,6 +117,8 @@ export const DIMENSIONS = [
   { id: 'markdown_negotiation', label: 'Markdown Content Negotiation' },
   // Slot 26, appended 0.30.0 (roadmap#1188) -- same append-only rule as slot 15.
   { id: 'unattended_agent_grants', label: 'Unattended Agent Grants' },
+  // Slot 27, appended 0.32.0 (roadmap#1227) -- same append-only rule as slot 15.
+  { id: 'oss_agent_tooling', label: 'Open-Source Agent Tooling' },
 ];
 
 /* Grades that mean PARTIAL credit rather than full. 0.6 made seven of the
