@@ -27,6 +27,25 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.34.0 — 2026-12-08
+
+A card is not always a payment card (roadmap#1249).
+
+- **Regime word matching gains `not_within`.** The strong tier splits a provider's tags into words so `Credit Cards`
+  matches the Payments tag `card` (0.10.0). `card` is a bare head noun, the same trap 0.10.4 closed for the weak
+  tier: `Trading Card Games`, `Card Games`, `Greeting Cards`, `Business Cards` and `Green Cards` put providers that
+  move no money under PCI-DSS and card-network rules. A regime may now list compounds; a provider tag containing one
+  (whole words, singularised) does not lend its words to that regime. Whole-tag matches and every other regime are
+  unchanged.
+- **Payments lists** trading card, card game, greeting card, business card, green card, sports card, handwritten card,
+  christmas card, playing card, card database, card search, card price, card recognition -- every non-payment compound
+  among the catalog's word-only `card` matches. Gift, credit, corporate, prepaid, virtual and debit cards still match.
+
+Whole catalog (46,905 built pages, regime assignment by the scorer's own `regulatory_regime_for`, 0.33.0 vs 0.34.0):
+43 providers change regime -- 42 Payments -> horizontal, 1 (ellis, immigration HR) -> employment/payroll. Their
+Regulatory Posture is re-scored against the right regime; no other provider and no other facet moves, so the bands
+are not re-cut. Reported by ValoTCG (a trading-card price-data API) on api-evangelist/valotcg#1.
+
 ## 0.33.0 — 2026-12-07
 
 The command line is an agent surface.
