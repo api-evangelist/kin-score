@@ -15,6 +15,15 @@ has shipped.
 
 ---
 
+## Status 2026-12-08 — 0.34.0: a card is not always a payment card
+
+Shipped: roadmap#1249 (see CHANGELOG). Regime word matching gained a per-regime `not_within` list.
+Next:
+- **Other bare head nouns in the strong tier.** `merchant` (Google Merchant Center) and `wallet` (wallet screening,
+  wallet intelligence) reach Payments by word the same way; each needs its own measured compound list, not a guess.
+- **The `utility` tag still routes developer utilities into `energy_utilities`** (signals/CLAUDE.md, still open);
+  `not_within` is the tool for it.
+
 ## Status 2026-12-07 — 0.33.0: the CLI as an agent surface
 
 Shipped: graded Agent-Drivable CLI dimension (slot 28) and cli_present 3 -> 4 (see CHANGELOG).
