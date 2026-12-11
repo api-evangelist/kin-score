@@ -15,6 +15,15 @@ has shipped.
 
 ---
 
+## Status 2026-12-10 — 0.35.0: agent skills graded by shape
+
+Shipped: graded Agent Skills dimension from the 2026-12-10 market sweep (see CHANGELOG).
+Next:
+- **Re-sweep cadence.** The grade is a dated snapshot; skills change faster than the weekly scoring pass sees.
+- **2,626 providers publish skills in GitHub organizations the catalog does not list.** Registering those repos would
+  move them from ungraded to graded; it is a catalog decision, not a rubric one.
+- **Well-known coverage** now falls back to each provider's apis.yml Website URL; providers with neither are unprobed.
+
 ## Status 2026-12-08 — 0.34.0: a card is not always a payment card
 
 Shipped: roadmap#1249 (see CHANGELOG). Regime word matching gained a per-regime `not_within` list.

@@ -27,6 +27,26 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.35.0 — 2026-12-10
+
+Agent skills are graded by shape, the way MCP servers are.
+
+- **The Agent Skills agent-readiness dimension is graded, not binary.** It used to pay its points for any skills
+  artifact. The 2026-12-10 Agent Skills market sweep read every SKILL.md providers publish: in the catalog, at
+  `/.well-known/agent-skills/index.json` on 61,028 of their own hosts, and in their own GitHub organizations.
+  4,385 providers carry a grade from it.
+- **Credit:** `verified` 1.0 (own skills, at least 90% clean against the spec's required checks and at least half
+  saying when to use them); `partial` 0.6 (own skills that miss either bar); `documented` 0.4 (a catalog skills
+  artifact the sweep did not read); `platform` 0.25 (only skills a docs platform or shared template generated --
+  ReadMe generates one identical skill for 131 providers' docs sites). Skills API Evangelist wrote still earn nothing.
+- **Family organizations** (apache, microsoft, azure) credit a repository only to the listing it belongs to.
+
+Whole catalog (39,260 providers, scorer calibration snapshot, 0.34.0 vs 0.35.0): no composite score and no composite
+band moves -- the dimension lives only in the standalone Agent Readiness layer. Agent readiness changes for 7,912
+providers (1,904 up, 6,008 down; range -2.6 to +3.2, mean -0.01). 496 change agent band, in both directions
+(176 agent-ready -> agent-aware, 133 agent-aware -> agent-ready, 101 human-only -> agent-aware, 62 the reverse,
+19 agent-native -> agent-ready, 5 the reverse). Agent bands are not re-cut.
+
 ## 0.34.0 — 2026-12-08
 
 A card is not always a payment card (roadmap#1249).

@@ -277,6 +277,7 @@ denominator.
 | **MCP Tool Quality** | 6 |  |
 | | | *partial credit:* full 1 · three_quarters 0.75 · half 0.5 · quarter 0.25 |
 | **Agent Skills** | 5 | Are operating instructions packaged, not inferred? |
+| | | *partial credit:* verified 1 · partial 0.6 · documented 0.4 · platform 0.25 |
 | **Protected Resource Metadata** | 5 |  |
 | | | *partial credit:* verified 1 · documented 0.5 |
 | **Agentic Commerce Well-Known Document** | 5 |  |
@@ -298,7 +299,7 @@ denominator.
 
 **28 dimensions, 171 points**, normalised to 0–100.
 
-18 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+19 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -511,7 +512,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.34.0** — published 2026-12-08.
+Current: **0.35.0** — published 2026-12-08.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on
