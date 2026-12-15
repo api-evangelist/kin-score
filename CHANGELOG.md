@@ -27,6 +27,28 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.36.0 — 2026-12-15
+
+An operation that says it is a read is scored as a read (roadmap#1288).
+
+- **Declared reads.** The upsert and idempotency checks apply to providers that write, and a POST counted as a
+  write unless its path or summary looked like a search or lookup. A POST operation now also counts as a lookup when
+  the operation itself declares it: `x-read-only: true` (also `x-readonly`, `x-readOnly`), `x-side-effect: none`
+  (or `false`), or an MCP `readOnlyHint: true` under `x-mcp` or `x-annotations`. A declaration outranks the
+  summary guess, so a "Create scan" that stores nothing can say so. New key:
+  `write_classification.lookup_posts.declared_read_markers`.
+- **Operation only.** The same flags on a schema property mean a server-set field, not a safe request, and never
+  count. A string `"true"` does not count.
+- **Rejected: inferring reads from response shape.** "200 is the only 2xx, no `Location`, no PUT/PATCH/DELETE"
+  was measured over all 15,041 providers with specs and would have made 2,982 of 12,858 scored providers read-only,
+  Slack, Telegram, DynamoDB and EC2 among them: RPC APIs document their writes that way.
+
+Measured 2026-12-15 over the catalog's contracts: 10 providers mark operations this way, every marked operation a
+plain read (`quote-credits`, `GetRiskScoreAddressBatch`, `list_projects`, `check_uniqueness`). Their marked POSTs
+leave the write count; one provider (all four of its writes marked) becomes read-only, so upsert and idempotency
+become not applicable for it. No points, weights or bands change. A provider moves only when its contract carries a
+mark and its write surface is re-derived on re-profile.
+
 ## 0.35.0 — 2026-12-10
 
 Agent skills are graded by shape, the way MCP servers are.

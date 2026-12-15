@@ -15,6 +15,15 @@ has shipped.
 
 ---
 
+## Status 2026-12-15 — 0.36.0: declared reads
+
+Shipped: roadmap#1288 (see CHANGELOG). A POST the contract marks read-only counts as a read.
+Next:
+- **Providers have to say it.** The guess cannot tell a computation from an RPC write; the mark can. Owners who
+  ask why upsert or idempotency applies to a read-only surface get pointed at `x-read-only: true`.
+- **QUERY.** The HTTP QUERY method is the standards answer for a safe request with a body. Whether to count it as
+  a read the same way is the next decision.
+
 ## Status 2026-12-10 — 0.35.0: agent skills graded by shape
 
 Shipped: graded Agent Skills dimension from the 2026-12-10 market sweep (see CHANGELOG).
