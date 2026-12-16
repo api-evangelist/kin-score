@@ -27,6 +27,23 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.38.0 — 2026-12-16
+
+A stored external id is not a match key (roadmap#1276).
+
+- **What was wrong.** `upsert_alternate_key` ("the caller declares the key to match on", 10 points) credited any
+  `external_id` / `externalId` / `external_key` field in a request body. A plain create that stores the caller's
+  id on the record ("Create Category", "Create a new patient") earned the same points as an operation that matches
+  on it. Across 269,347 specs, 761 of the 1,163 providers credited earned it that way.
+- **The rule now.** An external id counts as a path, query or header parameter, or in the body of an operation that
+  is otherwise a create-or-update, or whose own words say it matches, upserts, syncs, replaces or is keyed on it.
+  Selector keys (`idProperty`, `match_on`, `on_conflict`, `id_type`) count anywhere; the alternate-key path shape is
+  unchanged. Detection lives in the engine scan (`upsert_scan.py`) and its stamp `upsert-surface.json`.
+
+Measured on the full catalog against 0.37.0: 730 providers fall on the upsert facet, the median by 2.8 composite
+points (10 of 36 facet points at weight 0.1). 147 drop a band: 55 exemplar to strong, 54 strong to developing,
+34 developing to thin, 4 thin to emerging. No weights, points or band cuts change.
+
 ## 0.37.0 — 2026-12-15
 
 Regulatory checks read what a provider's evidence says, not which words it contains (roadmap#1255-#1275).
