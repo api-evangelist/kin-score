@@ -15,6 +15,17 @@ has shipped.
 
 ---
 
+## Status 2026-12-15 — 0.37.0: evidence is read, not keyword-matched
+
+Shipped: roadmap#1255-#1275 (see CHANGELOG). The regulatory layer's conformance, consent, certification, FHIR,
+SMART, FAPI and CAMARA checks read entries and parsed artifacts instead of words.
+Next:
+- **The alias table is now public.** Providers whose conformance ids still miss should be told the canonical id
+  rather than having another alias added silently; additions are a rubric release.
+- **Pre-#1272 open-source assessments** carry no NOT-FOUND count and read 0 until re-assessed; the next
+  open-source wave closes that.
+- **Telecom guard words** were chosen from the providers the regime caught; re-measure after the next harvest.
+
 ## Status 2026-12-15 — 0.36.0: declared reads
 
 Shipped: roadmap#1288 (see CHANGELOG). A POST the contract marks read-only counts as a read.
