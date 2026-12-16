@@ -609,3 +609,7 @@ inspection alone would not have found, and those are queued in [`ROADMAP.md`](RO
 <sub>© API Evangelist · Kin Lane · The Kin Score is published openly so it can be cited and
 contested. If you disagree with a score, the productive move is "here's the public signal it missed" —
 if the signal is real and machine-checkable, that's a bug worth fixing.</sub>
+
+## Licence and the name
+
+The rubric and everything in this repository are open source under [Apache-2.0](LICENSE). The **name** "Kin Score", the scores and the badge are not covered by that licence: using them in marketing or sales materials requires a Kin Score licence. Reference, commentary and a provider's own free badge don't. See [TRADEMARK.md](TRADEMARK.md).
