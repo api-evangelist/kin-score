@@ -15,6 +15,16 @@ has shipped.
 
 ---
 
+## Status 2026-12-16 — 0.38.0: a stored external id is not a match key
+
+Shipped: roadmap#1276 (see CHANGELOG). Two thirds of `upsert_alternate_key` credit rested on a field that only
+stores a value.
+Next:
+- **Owners who lost the points** get pointed at the fix: say in the operation that it matches on the external id,
+  or take it as a parameter.
+- **The scan reads prose.** "Keyed by", "replaces", "syncs" recovered real upserts the first cut missed; a
+  declared marker (an `x-upsert-key`-style extension) would be firmer than wording. Worth proposing.
+
 ## Status 2026-12-15 — 0.37.0: evidence is read, not keyword-matched
 
 Shipped: roadmap#1255-#1275 (see CHANGELOG). The regulatory layer's conformance, consent, certification, FHIR,
