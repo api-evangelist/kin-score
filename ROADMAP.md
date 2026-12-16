@@ -15,6 +15,17 @@ has shipped.
 
 ---
 
+## Status 2026-12-16 — 0.39.0: AI standards follow inference, not industry
+
+Shipped: sector-regime providers that expose inference are credited for AI standards (ISO/IEC 42001, NIST AI RMF,
+C2PA). 2 providers move today; the path matters for adoption to come.
+
+Next, driven by the legislation watch (research/legislation/obligations -- 140 bills, 5 jurisdictions):
+- **Harvest `DecisionRecourse`** (appeal / human review / adverse-action route) before any check reads it.
+- **`reg_decision_recourse`** once the type has data -- appeal is asked for in 4 jurisdictions, nothing measures it.
+- **`output_provenance_declared`** as an agent-readiness dimension candidate -- the contract-level form of AI
+  disclosure (response field, header, MCP annotation), measured before weighted.
+
 ## Status 2026-12-16 — 0.38.0: a stored external id is not a match key
 
 Shipped: roadmap#1276 (see CHANGELOG). Two thirds of `upsert_alternate_key` credit rested on a field that only

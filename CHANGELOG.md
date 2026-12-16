@@ -27,6 +27,22 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.39.0 — 2026-12-16
+
+AI standards follow inference, not industry (api-search/signals#43).
+
+- **What was wrong.** AI & Biometrics yields to a sector regime, so a bank's credit-decision model or a clinic's
+  ambient scribe was scored only against banking or health standards. ISO/IEC 42001, NIST AI RMF and C2PA earned
+  it nothing on `reg_named_standard_conformance`.
+- **The rule now.** `ai_biometrics.standards_follow_tags: true`. When a provider's whole normalised tags hit the
+  AI & Biometrics tag set and it is matched to another regime, the AI standards are added to its regime's list for
+  that check. Whole tags only; the sector still owns the regime and the regime mean.
+- **Why.** 140 AI bills watched across US federal and state, UK, Canada and the EU ask for AI-specific posture
+  whatever the industry: disclosure (5 jurisdictions), minors (8), impact assessment (6). 13,178 providers expose
+  inference; 1,157 were scored as AI.
+- **Measured** on the full catalog, same code with and without the flag: 2 of 54,313 providers move, both up
+  (waniwani +1.0, agentifai +0.9); no band changes. No weights, points, band cuts or regime means change.
+
 ## 0.38.0 — 2026-12-16
 
 A stored external id is not a match key (roadmap#1276).
