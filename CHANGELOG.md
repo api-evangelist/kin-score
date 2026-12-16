@@ -27,6 +27,41 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.37.0 — 2026-12-15
+
+Regulatory checks read what a provider's evidence says, not which words it contains (roadmap#1255-#1275).
+
+- **Conformance is read as entries.** Every file in `conformance/` is read (it was the first three), any top-level
+  list of entries carrying an `id`, and only `conforms: true` counts. A sentence that says a standard "could not
+  be verified" no longer earns the check it denies (#1255, #1258).
+- **Standard ids are normalised** through `conformance_id_aliases` and `conformance_id_prefixes`, published in the
+  rubric: `tmforum-open-api`, `oidc-ciba`, `fapi-1.0-advanced`, `camara-*`, `us-core-*`, `obie-*` (#1257).
+- **CAMARA** credits a conforming entry or `x-camara-commonalities` declared in the provider's own specs, not a
+  mention (#1255, #1256).
+- **Consent model** needs a consent pointer, consent or purpose scopes, a conforming consent entry, or a FHIR
+  `Consent` resource in the provider's OpenAPI. Plain OAuth scopes (already credited by `reg_oauth_scopes`) and a
+  scopes file declaring zero scopes earn nothing; the word "consent" in negated prose earns nothing (#1260-#1263).
+- **Certification** needs an independent issuer: an off-domain register or certificate URL, an Attestations row
+  naming an issuer, or a conforming entry citing an off-domain URL. Self-declared and negated claims no longer
+  count (#1264-#1266).
+- **FHIR.** CapabilityStatements are parsed (JSON or YAML, `resourceType: CapabilityStatement`) and distinct
+  `rest[].resource[].type` counted, so a minified `/metadata` counts every resource (#1267). SMART configuration is
+  found under `well-known/` or `fhir/` at any depth.
+- **FAPI and mandate checks** read affirmative statements only (negations and URLs stripped) and require the
+  regime's standards to conform with resolvable servers.
+- **Telecommunications regime** gains a `not_within` guard (multi-carrier, low cost carrier, motor carrier, sim
+  racing, life sim, subscriber management, ...): 32 providers leave the regime (#1259).
+- **Contract quality.** Example detection walks `allOf`/`oneOf`/`anyOf`/`items`/`properties`; rate-limit headers
+  count only when a header `$ref` resolves.
+- **Open source.** Install-share counts consumer repos only, with the skill's per-repo NOT-FOUND count as the
+  denominator (#1272, #1273).
+
+Measured on the full catalog (54,186 rows) before release: 2,578 composites move, 1,695 up and 883 down, by at
+most 2.5 points. 84 change band (32 up, 52 down). The regulatory facet moves for 1,113 providers (895 down: the
+false credits removed); contract quality rises for 2,285; agent readiness rises for 719, 102 of them
+agent-aware to agent-ready and 19 agent-ready to agent-native. No dimension, weight, point value or band cut
+changed, so the bands were not re-cut.
+
 ## 0.36.0 — 2026-12-15
 
 An operation that says it is a read is scored as a read (roadmap#1288).
