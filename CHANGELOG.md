@@ -27,6 +27,28 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.40.0 — 2026-12-17
+
+The install-string check can fail again (roadmap#1228).
+
+- **What was wrong.** `os_install_verified_share` (8 points, Open Source Surface) is registry-confirmed install
+  strings over confirmed plus NOT-FOUND. The NOT-FOUND names are withheld from the public artifact
+  (roadmap#1272), and the per-repo count that replaced them was on none of the 354 current assessments, so the
+  share was verified over verified: 1.00 for every provider it applied to. A check nobody can fail is not a
+  measurement.
+- **The rule now.** The check is N/A until the assessment states its NOT-FOUND count: an integer
+  `rollup.invocations_not_found`, a per-repo `invocations_not_found_count` on a consumer repo, or an inline
+  NOT-FOUND entry. Older artifacts carry `invocations_not_found` as an emptied list of names, and an empty list
+  is not a zero. The open-source skill writes the count on every re-assessment, so the check returns provider by
+  provider.
+- **And a source label is not a registry.** `source-git`, `source-only`, a bare `github` and `n/a` were counted
+  as verified (554 install strings). They are now neither verified nor NOT-FOUND, here and in Open-Source Agent
+  Tooling.
+- **Measured** on the 354 current assessments: the check applies to 1 (was 351), and to none of the 36 providers
+  whose product is open source. Their facet is scored on the other seven checks until re-assessed; the composite
+  moves at most 1.2 points, and not at all for a provider already perfect on the facet. No provider loses
+  Open-Source Agent Tooling. No weights, points, band cuts or regime means change.
+
 ## 0.39.0 — 2026-12-16
 
 AI standards follow inference, not industry (api-search/signals#43).

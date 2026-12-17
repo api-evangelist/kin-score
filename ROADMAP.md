@@ -15,6 +15,17 @@ has shipped.
 
 ---
 
+## Status 2026-12-17 — 0.40.0: the install-string check can fail again
+
+Shipped: `os_install_verified_share` is N/A without a stated NOT-FOUND count, and git/source/n-a labels are not
+registry confirmations (roadmap#1228).
+
+Next:
+- **Re-assess the 36 open-source-delivery providers** with the current open-source skill, so the install check
+  comes back with a real denominator. Until then their facet rests on seven checks.
+- **Watch the licence check** (`os_license_machine_readable`): it is the only portfolio check with real spread
+  today (median 0.72; 74 of 354 below 0.5). Keep it; re-calibrate once re-assessments land.
+
 ## Status 2026-12-16 — 0.39.0: AI standards follow inference, not industry
 
 Shipped: sector-regime providers that expose inference are credited for AI standards (ISO/IEC 42001, NIST AI RMF,

@@ -8,12 +8,12 @@
 # `reviewed_for` must equal the newest rubric snapshot: bin/sync-rubric-docs.py --check fails otherwise, so a
 # release cannot ship without someone re-reading the scanner's list. DNS-AID sat in this list for weeks before
 # it reached the rubric (#1161); that is what this file exists to stop.
-reviewed_for: 0.39.0
-reviewed_on: '2026-12-16'
+reviewed_for: 0.40.0
+reviewed_on: '2026-12-17'
 checklists:
   - name: Cloudflare Is It Agent Ready
     url: https://isitagentready.com/
-    source_note: 23 checks, read from the page's "Customize which checks to run" list on 2026-12-06, re-read unchanged on 2026-12-15 and 2026-12-16 (display names;
+    source_note: 23 checks, read from the page's "Customize which checks to run" list on 2026-12-06, re-read unchanged on 2026-12-15, 2026-12-16 and 2026-12-17 (display names;
       the page publishes no identifiers). New since 2026-11-20 -- Search for Agents.
     checks:
       - {check: robots.txt, status: measured, by: [probe-agent-docs.py robots], why: 'presence alone is not an agent signal; its Content-Signal / Content-Usage lines are scored under Content Signals'}
