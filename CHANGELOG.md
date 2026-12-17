@@ -27,6 +27,36 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.41.0 — 2026-12-17
+
+Domain security is graded, and two additive Agent Readiness dimensions (roadmap#1300, #1280, #1240).
+
+- **Domain security, graded** (`reg_domain_security_posture`, 6 points, regulatory facet). Since 0.28 the pipeline
+  has probed every provider's domains (SPF, DMARC, CAA, DNSSEC, HSTS) and nothing read the values. The check is
+  now the share of measured signals that pass: SPF; DMARC at `quarantine` or `reject` (`p=none` does not enforce);
+  CAA; HSTS on every reachable host; DNSSEC only where a validating resolver confirmed the chain. The row graded
+  is the provider's own website domain, so a docs domain listed first does not stand in for the company's. A
+  probe older than 180 days, a hand-written record, or none is N/A, and a signal the probe did not measure is
+  left out rather than failed. `reg_security_disclosure`'s rule text no longer claims DomainSecurity counts for
+  it (it never did).
+- **Agent-Facing Licence Coverage** (`oss_license_coverage`, 2 points, graded, additive). Every SDK, CLI, agent
+  skill, agent kit, GitHub Action and Terraform provider carries a licence a machine can read (full), or three
+  quarters do (half). Read from the open-source portfolio assessment for every assessed provider, not only
+  open-source-delivery ones.
+- **Usage API** (`usage_api`, 2 points, additive). The provider's own OpenAPI (not one we authored) GETs the
+  caller's usage, credits, quota or consumption, top level or under the account. `/balance` is out: on a bank it
+  is the product, not the meter.
+- **Measured** on the full catalog (54,359 providers), same data, 0.40.0 vs 0.41.0: the composite moves for 47,273 providers,
+  45,996 up and 1,277 down, median +0.3, range -0.5 to +0.9. It reaches that far because every provider carries a
+  regime (38,176 of them `horizontal`) and 52,546 have a current probe; the drops are providers already strong on
+  the regulatory facet whose domains fail the new check (Slack 80.9 -> 80.5: the website on record, slack.dev,
+  publishes no SPF, DMARC or CAA). Agent Readiness moves for 949 (909 up), median +0.7, at most +1.6; 18 move up a
+  band. Licence coverage grades 105 full and 111 most of 216 assessed providers with agent-facing repos; 765
+  providers publish a usage API in their own contract.
+- No weights, band cuts or regime means change. Bands were checked and not re-cut: 1,046 composite band changes (1.9%), 1,033 up and
+  13 down, almost all at the margins of the minimal / emerging cut (533). Band populations move by under 4% each
+  (minimal 22,037 -> 21,505; exemplar 1,233 -> 1,275), so the cuts still sit at the same points in the distribution.
+
 ## 0.40.0 — 2026-12-17
 
 The install-string check can fail again (roadmap#1228).

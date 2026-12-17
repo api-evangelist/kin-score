@@ -15,6 +15,20 @@ has shipped.
 
 ---
 
+## Status 2026-12-17 — 0.41.0: domain security graded, licence coverage, usage API
+
+Shipped: `reg_domain_security_posture` (roadmap#1300), `oss_license_coverage` (roadmap#1280) and `usage_api`
+(roadmap#1240).
+
+Next:
+- **Website domains that are really docs domains.** The posture check grades the website on record; where that is
+  a docs or developer domain (Slack's is slack.dev) the company domain's posture is not what is graded. Correct
+  the website, not the reader.
+- **Licence coverage reaches only assessed providers** (216 with agent-facing repos). It widens as the
+  open-source skill re-assesses the catalog.
+- **Usage API, then cost.** The usage path is the first half of roadmap#1238 (a per-call cost field) and #1241
+  (model listing); both need a reader with a provenance gate before they are weighed.
+
 ## Status 2026-12-17 — 0.40.0: the install-string check can fail again
 
 Shipped: `os_install_verified_share` is N/A without a stated NOT-FOUND count, and git/source/n-a labels are not
