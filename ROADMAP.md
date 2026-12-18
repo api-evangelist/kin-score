@@ -15,6 +15,19 @@ has shipped.
 
 ---
 
+## Status 2026-12-17 — 0.42.0: MCP Registry listing, model metadata
+
+Shipped: `mcp_registry_listing` (roadmap#1279) and `model_metadata` (roadmap#1241).
+
+Next:
+- **Other-namespace listings.** 841 providers' servers are in the registry only under someone else's namespace.
+  The registry cannot say whether that account is the provider's own; a provider who confirms it can publish under
+  its own domain, and the probe credits that at the next weekly run.
+- **Model metadata is narrow** (84 graded of 335 own-spec model lists). Most `/models` responses are bare lists;
+  pricing and context windows usually live in docs pages, which this check does not read.
+- **Per-call cost** (roadmap#1238) remains the second half of the usage/cost line; it needs a reader with a
+  provenance gate first.
+
 ## Status 2026-12-17 — 0.41.0: domain security graded, licence coverage, usage API
 
 Shipped: `reg_domain_security_posture` (roadmap#1300), `oss_license_coverage` (roadmap#1280) and `usage_api`
