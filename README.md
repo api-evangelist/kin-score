@@ -298,11 +298,15 @@ denominator.
 | **Agent-Facing Licence Coverage** | 2 |  |
 | | | *partial credit:* full 1 · most 0.5 |
 | **Usage API** | 2 |  |
+| **MCP Registry Listing** | 2 |  |
+| | | *partial credit:* hosted 1 · listed 0.5 |
+| **Model Metadata** | 2 |  |
+| | | *partial credit:* full 1 · partial 0.5 |
 | **Markdown Content Negotiation** | 1 |  |
 
-**30 dimensions, 175 points**, normalised to 0–100.
+**32 dimensions, 179 points**, normalised to 0–100.
 
-20 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+22 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -515,7 +519,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.41.0** — published 2026-12-17.
+Current: **0.42.0** — published 2026-12-17.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on

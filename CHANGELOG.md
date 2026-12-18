@@ -27,6 +27,42 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.42.0 — 2026-12-17
+
+Two additive Agent Readiness dimensions: an MCP Registry listing and model metadata (roadmap#1279, #1241). No
+facet weight, check, band cut or regime mean changes, so no composite moves because of this release.
+
+- **MCP Registry Listing** (`mcp_registry_listing`, 2 points, graded). The provider's MCP server is listed in the
+  official MCP Registry (registry.modelcontextprotocol.io) under the provider's OWN namespace: a reverse-DNS name on
+  its website domain, or `io.github.<owner>` on one of its GitHub organisations. The registry verifies both at
+  publish. `hosted` (full credit): that entry's remotes include the provider's own MCP endpoint. `listed` (half):
+  a first-party entry pointing elsewhere. Read from the weekly registry probe (`engine/mcp-registry/`); a run older
+  than 21 days is not read. A listing only under another namespace earns nothing: the registry cannot tell a
+  founder's own account from a republisher, so neither can the score. Measured over 7,892 providers with an MCP
+  server: 4,331 first-party (3,375 pointing at their own endpoint), 841 only under another namespace, 2,720 not
+  listed. Graded at 0.42.0: 3,158 hosted, 919 listed.
+- **Model Metadata** (`model_metadata`, 2 points, graded). For an AI provider, its own OpenAPI (not one API
+  Evangelist authored) lists models at `GET /models` and the response schema names a context window and a price
+  (`full`) or one of them (`partial`), with property names followed through `$ref`s and composition. That is what
+  an AI gateway routes and meters by. "AI provider" means an AI-surface tag, or the same contract serves an
+  inference path (`/chat/completions`, `/completions`, `/embeddings`, `/messages`, `/responses`,
+  `:generateContent`); `/models` elsewhere means 3D or data models. A bare model list is N/A. Graded: 43 full,
+  41 partial.
+
+Measured over the full catalog against 0.41.0: 4,145 providers carry one of the two signals (16 carry both).
+Their agent readiness rose for 3,892 and fell for 133, median +0.8. A half-credit grade lowers a provider already
+above 50%, as with every graded dimension; 126 of the 133 are `listed`. 172 changed agent band, 170 of them up
+(84 human-only to agent-aware, 72 agent-aware to agent-ready, 14 agent-ready to agent-native). Slots 31 and 32;
+not drawn in the glyph.
+
+**A correction to 0.41.0's measurement.** The domain-security records were re-probed on 2026-12-17 and gained
+`dnssec_validated`; the re-probed files reached the scoring host between 16:00 and 18:00, while 0.41.0's
+full-catalog run was in progress, so that run read a mix of old and new records. With every record re-probed,
+`reg_domain_security_posture` grades DNSSEC for nearly every provider, and most domains fail it: the regulatory
+facet sits about 0.5 lower for some 48,000 providers than 0.41.0's figures imply, roughly 0.1 off the composite.
+That movement comes from the probe data, not from either release; the 0.41.0 scorer and the 0.42.0 scorer give
+identical composites on today's records.
+
 ## 0.41.0 — 2026-12-17
 
 Domain security is graded, and two additive Agent Readiness dimensions (roadmap#1300, #1280, #1240).
