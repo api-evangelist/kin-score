@@ -371,12 +371,12 @@ after any material rubric change with `signals/band_distribution.rb`.
 <!-- kin-score:bands:start -->
 | Band | Composite | Share of catalog | What it means |
 |------|:---------:|:----------------:|---------------|
-| **Exemplar** | 66.5+ | 1.5% | Reference-quality API operations across every facet — a rich contract, published governance, transparent operations, and machine-readable commercial terms. |
-| **Strong** | 54.3 – 66.4 | 4.3% | Solid contracts, transparent operations, and an easy start. |
-| **Developing** | 39.3 – 54.2 | 12.9% | Real signal across most facets with visible, nameable gaps. |
-| **Thin** | 26.2 – 39.2 | 16.3% | Limited machine-readable signal and partial portal coverage. |
-| **Emerging** | 11 – 26.1 | 23.2% | More than an index entry, but the surface is still mostly links rather than artifacts. |
-| **Minimal** | 0 – 10.9 | 41.9% | Index entry only; little beyond a description and a link. |
+| **Exemplar** | 66.6+ | 2.5% | Reference-quality API operations across every facet — a rich contract, published governance, transparent operations, and machine-readable commercial terms. |
+| **Strong** | 54.4 – 66.5 | 5.8% | Solid contracts, transparent operations, and an easy start. |
+| **Developing** | 39.4 – 54.3 | 12.4% | Real signal across most facets with visible, nameable gaps. |
+| **Thin** | 26.4 – 39.3 | 13.6% | Limited machine-readable signal and partial portal coverage. |
+| **Emerging** | 11.2 – 26.3 | 25.5% | More than an index entry, but the surface is still mostly links rather than artifacts. |
+| **Minimal** | 0 – 11.1 | 40.1% | Index entry only; little beyond a description and a link. |
 <!-- kin-score:bands:end -->
 
 <!-- kin-score:agent-bands:start -->
@@ -519,7 +519,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.42.0** — published 2026-12-17.
+Current: **0.42.1** — published 2026-12-18.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on

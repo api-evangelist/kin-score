@@ -27,6 +27,19 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.42.1 — 2026-12-18
+
+Band cuts re-cut; nothing else changes (roadmap#1300).
+
+- 0.41.0's `reg_domain_security_posture` is a graded check almost every provider partly passes (SPF alone is at
+  90%), so composites drifted up: at the unchanged cuts, 832 providers changed band against 0.40.0, 820 of them up.
+- Each cut now sits where it keeps the population at or above it as it was under 0.40.0: exemplar 66.5 -> 66.6,
+  strong 54.3 -> 54.4, developing 39.3 -> 39.4, thin 26.2 -> 26.4, emerging 11.0 -> 11.2.
+- Against 0.40.0, 470 providers change band, 360 up and 110 down: the ones whose measured posture differs from
+  their peers', not a catalog-wide lift.
+- Calibrated on full-catalog snapshots of 0.40.0 and 0.42.0 (54,499 providers each, `score.rb --snapshot`).
+  No checks, points, weights or regime means change.
+
 ## 0.42.0 — 2026-12-17
 
 Two additive Agent Readiness dimensions: an MCP Registry listing and model metadata (roadmap#1279, #1241). No
