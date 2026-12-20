@@ -33,12 +33,29 @@ echo "syncing $count cards from $SRC -> s3://$BUCKET/$PREFIX/"
 # and that flag fails the whole sync with AccessControlListNotSupported. Public
 # read comes from the bucket policy (PublicReadGetObject on kinlane-images/*),
 # which already covers this prefix.
-aws s3 sync "$SRC" "s3://$BUCKET/$PREFIX/" \
+#
+# RETRIED (2026-12-20). The 2026-12-19 weekly build rendered 59,757 cards, lost the connection to
+# S3 on 2 of them ("Could not connect to the endpoint URL"), and `rebuild.sh all` treats this step
+# as fatal -- so a 12-hour data build never reached its gate, deploy or index, and the withdrawal
+# below (delisted cards) never ran either. sync is idempotent and only re-sends what is missing or
+# changed, so a re-run costs seconds; only a failure that survives every attempt stops the build.
+SYNC_ATTEMPTS="${SYNC_ATTEMPTS:-3}"
+SYNC_BACKOFF="${SYNC_BACKOFF:-30}"
+attempt=1
+until aws s3 sync "$SRC" "s3://$BUCKET/$PREFIX/" \
   $DRY \
   --exclude '*' --include '*.png' \
   --content-type 'image/png' \
   --cache-control 'public, max-age=86400' \
-  --only-show-errors
+  --only-show-errors; do
+  if (( attempt >= SYNC_ATTEMPTS )); then
+    echo "sync failed $attempt time(s) -- giving up" >&2
+    exit 1
+  fi
+  echo "sync attempt $attempt failed; retrying in $((attempt * SYNC_BACKOFF))s (only missing/changed cards are re-sent)" >&2
+  sleep $((attempt * SYNC_BACKOFF))
+  attempt=$((attempt + 1))
+done
 
 # WITHDRAW delisted providers' cards from the bucket (roadmap#1152). The sync above only
 # ever adds: a card rendered before a takedown kept serving the score the company objected
