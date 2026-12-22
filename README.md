@@ -81,7 +81,7 @@ weights sum to 1.0 and are the argument the score is making about what matters.
 | **Contract Governance** | 0.12 | 6 |  |
 | **Discoverability** | 0.10 | 15 | Can an agent find you *without being told where to look*? |
 
-**102 base checks.** Plus 46 more in the two conditional facets, for 148 in total.
+**102 base checks.** Plus 47 more in the two conditional facets, for 149 in total.
 <!-- kin-score:facets:end -->
 
 Checks on artifact types a provider doesn't ship are **N/A** — excluded from that facet's
@@ -214,7 +214,7 @@ full catalog run crashed on exactly that, because nothing sits below `minimal`'s
 | Conditional facet | Weight | Checks | Applies when |
 |---|:---:|:---:|---|
 | **Regulatory Posture** | 0.15 | 34 | The provider's tags match one of **11 sectoral regimes** — and every provider no sector matches falls to the **horizontal** regime |
-| **Open Source Surface** | 0.10 | 8 | The product itself is open source *and* we hold a live repository read |
+| **Open Source Surface** | 0.10 | 9 | The product itself is open source *and* we hold a live repository read |
 | **Create-or-Update Ergonomics** | 0.10 | 4 | A contract parses *and* carries write operations |
 <!-- kin-score:conditional-facets:end -->
 
@@ -302,11 +302,15 @@ denominator.
 | | | *partial credit:* hosted 1 · listed 0.5 |
 | **Model Metadata** | 2 |  |
 | | | *partial credit:* full 1 · partial 0.5 |
+| **Per-Operation Cost** | 2 |  |
+| | | *partial credit:* full 1 · partial 0.5 |
+| **Standard Rate-Limit Headers** | 2 |  |
+| | | *partial credit:* full 1 · partial 0.5 |
 | **Markdown Content Negotiation** | 1 |  |
 
-**32 dimensions, 179 points**, normalised to 0–100.
+**34 dimensions, 183 points**, normalised to 0–100.
 
-22 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+24 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -519,7 +523,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.42.1** — published 2026-12-18.
+Current: **0.43.0** — published 2026-12-21.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on

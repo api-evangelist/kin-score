@@ -27,6 +27,38 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.43.0 — 2026-12-21
+
+Two additive Agent Readiness dimensions and one open-source portfolio check: per-operation cost (roadmap#1238),
+standard rate-limit headers (#1239) and registry-matches-release (#1281). No facet weight, band cut or regime mean
+changes. Neither new dimension can lower a provider's Agent Readiness: a provider without the signal is na.
+
+- **Per-Operation Cost** (`per_operation_cost_declared`, 2 points, graded, slot 33). The provider's own OpenAPI
+  (not one API Evangelist authored) carries a cost, price, credit, quota or x402 payment extension *with a value*
+  on at least half its operations (`full`), or, failing that, declares a per-call charge response header such as
+  `X-Credits-Charged` on at least half (`partial`). A key name alone is not a price. An AI gateway can meter per
+  call only from cost the contract publishes. Measured 2026-12-18 over the 13,063 providers with a first-party
+  OpenAPI: 636 carry a cost extension (480 of them x402 offers) and 204 a charge header.
+- **Standard Rate-Limit Headers** (`ratelimit_headers_declared`, 2 points, graded, slot 34). The provider's own
+  OpenAPI declares the IETF `RateLimit` or `RateLimit-Policy` response header on at least one operation (`full`),
+  or only the earlier draft's `RateLimit-Limit` / `-Remaining` / `-Reset` (`partial`). Vendor `X-RateLimit-*`
+  earns nothing here: a gateway needs a per-vendor parser to read it, and `rate_limit_signal` already credits
+  having limits at all. Measured 2026-12-18: 329 providers declare the current fields (2.5%), 181 only the draft
+  names (1.4%), 602 vendor headers (4.6%).
+- **Registry matches release** (`os_registry_release_agree`, open_source facet, 6 points, a share). Of the
+  provider's compared consumer-repo packages, the share whose latest registry version equals the repo's latest
+  stable GitHub release (`verify.py` writes `version_drift: false`). A pair whose major versions differ by more
+  than one is a mismatched pairing and leaves the denominator; na without a current assessment stamped
+  `version_drift_checked` and at least one compared package. Scored per provider, so one large portfolio
+  (Gravitee's 64 drifts) cannot decide a cohort. Measured 2026-12-19: 613 packages compared across 71 providers,
+  128 drifting once the mismatched pairs are set aside.
+- **Effect,** from full-catalog snapshots of 0.42.1 and 0.43.0 (57,899 providers each). 420 providers earn the
+  cost check (346 full, 74 partial) and 495 the header check (315 full, 180 partial). 59 providers' open-source
+  facet moves on the registry check. No provider changes composite band: 49 composites move, by at most 0.7.
+  Agent readiness moves for 847 providers, 747 up and 100 down (at most +1.6 / -0.5; a partial grade adds the
+  check's points to the denominator). 10 providers move up an agent band (8 agent-aware to agent-ready,
+  2 agent-ready to agent-native), none down. Band cuts are unchanged.
+
 ## 0.42.1 — 2026-12-18
 
 Band cuts re-cut; nothing else changes (roadmap#1300).

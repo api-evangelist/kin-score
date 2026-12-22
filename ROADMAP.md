@@ -15,6 +15,23 @@ has shipped.
 
 ---
 
+## Status 2026-12-21 — 0.43.0: per-operation cost, standard rate-limit headers, registry matches release
+
+Shipped: `per_operation_cost_declared` (roadmap#1238), `ratelimit_headers_declared` (roadmap#1239) and
+`os_registry_release_agree` (roadmap#1281).
+
+Next:
+- **Observed headers beside declared ones.** The weekly probe (`probe-ratelimit-headers.py`) records the rate-limit
+  headers live endpoints send, but most APIs send them only on an authenticated response, so an unauthenticated
+  probe undercounts. Pair the two once a keyed probe exists; until then only the declaration is scored.
+- **Cost beyond the contract.** Most prices live on pricing pages, not in the spec. The billing-mechanics harvest
+  (roadmap#1303) is the path to crediting declared prepaid controls; roadmap#1302 holds the self-serve billing
+  checks for a later release.
+- **Registry drift reaches only assessed open-source providers** (71 with a compared package). It widens as the
+  open-source skill re-assesses the catalog with `verify.py`.
+- **Not scored yet:** Arazzo (roadmap#1242; one first-party publisher found) and agent surfaces on SDKs
+  (roadmap#1282; about 6%). Both stay measured adoption signals until adoption moves.
+
 ## Status 2026-12-17 — 0.42.0: MCP Registry listing, model metadata
 
 Shipped: `mcp_registry_listing` (roadmap#1279) and `model_metadata` (roadmap#1241).

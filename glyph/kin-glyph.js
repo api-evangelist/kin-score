@@ -128,6 +128,9 @@ export const DIMENSIONS = [
   // Slots 31-32, appended 0.42.0 (roadmap#1279, #1241) -- same append-only rule as slot 15.
   { id: 'mcp_registry_listing', label: 'MCP Registry Listing' },
   { id: 'model_metadata',       label: 'Model Metadata' },
+  // Slots 33-34, appended 0.43.0 (roadmap#1238, #1239) -- same append-only rule as slot 15.
+  { id: 'per_operation_cost_declared', label: 'Per-Operation Cost' },
+  { id: 'ratelimit_headers_declared',  label: 'Standard Rate-Limit Headers' },
 ];
 
 /* Grades that mean PARTIAL credit rather than full. 0.6 made seven of the
