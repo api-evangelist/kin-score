@@ -27,6 +27,32 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.44.0 — 2026-12-28
+
+Three corrections to how existing checks read their evidence (roadmap#1354, #1340, #1332). No new checks and no facet
+weight, band cut or regime mean changes.
+
+- **Machine-Readable Auth decides `bound` first, on the resource's evidence** (`auth_clarity`, roadmap#1354). Before
+  0.44.0 any provider serving a discovery document graded `served` before the `bound` test ran, so a provider offering
+  DPoP the usual way could never reach `bound`. Now `bound` is decided first, and it needs the API's own evidence: a
+  `mutualTLS`, `http`/`dpop` or `http`/`signature` scheme in a first-party contract, or RFC 9728 protected-resource
+  metadata listing `dpop_signing_alg_values_supported`, `dpop_bound_access_tokens_required: true` or
+  `tls_client_certificate_bound_access_tokens: true`. An authorization server advertising those fields is **not**
+  enough: Keycloak, Okta, Auth0 and Entra publish them by default, and a bound token the API never checks binds
+  nothing. Measured 2026-12-28 over the 13,362 providers graded `served`: counting authorization-server
+  advertisement would have moved 907 (894 on advertisement alone); the resource rule moves 163. Agent readiness
+  +0.6 to +0.8 each; composite unchanged.
+- **An open wallet sign-in is registration without a human** (roadmap#1340). A password login needs an account a
+  person already made; a wallet sign-in needs only a keypair the agent generates, so the first sign-in is the
+  sign-up. A POST that declares `security: []` on a path with an `/auth/` segment and a `wallet`, `web3`, `siwe` or
+  `siws` segment is graded `documented`, like the existing credential-issuing rule. Measured over 46,759
+  provider-published OpenAPIs: 8 providers gain it; 655 unsecured login-style routes stay out.
+- **Sign-up POSTs are onboarding, not writes** (`write_classification.lookup_posts.onboarding`, roadmap#1332). A
+  POST that creates the *caller's own* account (signup; register under auth, account, user or agent; and their
+  verify / confirm steps) no longer makes a read-only API count as accepting writes, so it is not docked on
+  create-or-update and idempotency. 13 providers move to read-only, once the data step re-derives the upsert
+  surface; a bare word list would have flipped 27, 10 of them wrongly.
+
 ## 0.43.0 — 2026-12-21
 
 Two additive Agent Readiness dimensions and one open-source portfolio check: per-operation cost (roadmap#1238),
