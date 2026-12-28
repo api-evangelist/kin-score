@@ -15,6 +15,17 @@ has shipped.
 
 ---
 
+## Status 2026-12-28 — 0.44.0: bound auth on the resource's evidence, wallet sign-in, onboarding POSTs
+
+Shipped: `bound` before `served` (roadmap#1354), open wallet sign-in as registration (roadmap#1340), sign-up POSTs
+as onboarding (roadmap#1332).
+
+Next:
+- **Required versus accepted binding.** 0.44.0 credits an API that accepts sender-constrained tokens; only 13
+  require them. Worth separating once adoption moves.
+- **Top-of-scale ties.** Five providers sit at the 100.0 composite cap (raw 103-110). Left as is by Kin's call
+  2026-12-28; revisit if the count grows.
+
 ## Status 2026-12-21 — 0.43.0: per-operation cost, standard rate-limit headers, registry matches release
 
 Shipped: `per_operation_cost_declared` (roadmap#1238), `ratelimit_headers_declared` (roadmap#1239) and
