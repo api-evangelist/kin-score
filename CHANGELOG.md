@@ -29,6 +29,10 @@ No provider number moves; the layer carries no weight until it has been stable a
 
 ## 0.44.1 — 2026-12-29
 
+The scorer publishes each provider's six group scores in its `agent_readiness` block, as `groups`: 0 to 100 each,
+`null` when nothing in the group applies. They are computed from the points the score is built from, so they carry
+every authorship discount, and the reference scorer uses them when they are there. No score changes.
+
 The Agent Readiness checks get six named groups (roadmap#1375). No check, point, credit, weight or band changes, and no
 score moves.
 
