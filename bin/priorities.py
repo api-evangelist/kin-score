@@ -126,6 +126,13 @@ def agent_readiness_as_weighed(k, block):
     def rebuilt(weigh):
         earned = possible = 0.0
         for g in layer["groups"]:
+            # The scorer publishes each group's score with the block (roadmap#1378): exact, so it wins.
+            scored = (ar.get("groups") or {}).get(g["id"])
+            if scored is not None:
+                pts = sum(dims[i]["points"] for i in g["dimensions"] if credit[i] is not None)
+                earned += weigh(g["id"]) * pts * float(scored) / 100
+                possible += weigh(g["id"]) * pts
+                continue
             for i in g["dimensions"]:
                 if credit[i] is not None:
                     earned += weigh(g["id"]) * dims[i]["points"] * credit[i]
