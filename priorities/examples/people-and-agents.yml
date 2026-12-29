@@ -1,0 +1,17 @@
+# For a team whose people and agents will both use the API: the Kin Score at three
+# quarters, Agent Readiness at one quarter. The facets keep the rubric's proportions.
+priorities: "0.1"
+name: People and agents
+rubric: "0.44.1"
+weights:
+  discoverability: 7.5
+  contract_quality: 18.75
+  contract_governance: 9
+  operational_transparency: 9.75
+  developer_ergonomics: 15
+  access_clarity: 15
+  agent_readiness: 25
+conditional:
+  regulatory: 1
+  open_source: 1
+  upsert: 1

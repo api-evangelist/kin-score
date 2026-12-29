@@ -78,6 +78,67 @@ def facet_values(block, rub):
     return vals
 
 
+def newest_groups():
+    """The newest rubric snapshot that has Agent Readiness groups (0.44.1+): its agent_readiness block and
+    authorship credits. Older snapshots have the same dimensions and no groups."""
+    def ver(p):
+        return tuple(int(x) for x in p.stem.split("-")[1].split("."))
+    for path in sorted((ROOT / "rubric").glob("scoring-*.yml"), key=ver, reverse=True):
+        rub = load(path)
+        if (rub.get("agent_readiness") or {}).get("groups"):
+            return rub["agent_readiness"], {**rub["provenance"]["credit"], "unknown": 0.9}
+    sys.exit("no rubric snapshot with agent_readiness.groups")
+
+
+def credit_of(dim, value, authorship):
+    """The share of a dimension's points a published grade earned; None when it does not apply."""
+    if value is None or value == "na":
+        return None
+    if value is True:
+        return 1.0
+    if not value:
+        return 0.0
+    return float((dim.get("credit") or {}).get(value, authorship.get(value, 0.0)))
+
+
+def agent_readiness_as_weighed(k, block):
+    """-> (value, failed must-haves, notes). All multipliers 1 returns the published score itself."""
+    ar = block.get("agent_readiness") or {}
+    published = float(ar["score"]) if ar.get("score") is not None else 0.0
+    mine = k.get("agent_readiness") or {}
+    mult, must = mine.get("groups") or {}, mine.get("must_have") or []
+    if all(float(v) == 1 for v in mult.values()) and not must:
+        return published, [], []
+    layer, authorship = newest_groups()
+    dims = {d["id"]: d for d in layer["dimensions"]}
+    unknown = [g for g in mult if g not in {x["id"] for x in layer["groups"]}] + [m for m in must if m not in dims]
+    if unknown:
+        sys.exit(f"unknown Agent Readiness group or check: {', '.join(unknown)}")
+    grades = ar.get("dimensions") or {}
+    credit = {i: credit_of(d, grades.get(i), authorship) for i, d in dims.items()}
+
+    rule, failed = layer["must_have"], []
+    for m in must:
+        met = m in rule["na_is_met"] if grades.get(m) == "na" else (credit[m] or 0) >= rule["min_credit"]
+        if not met:
+            failed.append(f"must have {m}")
+
+    def rebuilt(weigh):
+        earned = possible = 0.0
+        for g in layer["groups"]:
+            for i in g["dimensions"]:
+                if credit[i] is not None:
+                    earned += weigh(g["id"]) * dims[i]["points"] * credit[i]
+                    possible += weigh(g["id"]) * dims[i]["points"]
+        return earned / possible if possible else 0.0
+
+    plain = rebuilt(lambda g: 1.0)
+    if all(float(v) == 1 for v in mult.values()) or not plain:
+        return published, failed, []
+    value = published * rebuilt(lambda g: float(mult.get(g, 1))) / plain
+    return max(0.0, min(100.0, value)), failed, [f"agent readiness {published:.1f} as you weigh it: {value:.1f}"]
+
+
 def normalize_block(block):
     """Accept both published shapes.
 
@@ -115,6 +176,8 @@ def priority_score(k, block):
         notes.append(f"no snapshot for rubric {scored_under}; using {k['rubric']}")
 
     x = facet_values(block, rub)
+    x["agent_readiness"], missing, ar_notes = agent_readiness_as_weighed(k, block)
+    notes += ar_notes
     n = base_weights(k, rub)
     rw = {f: float(rub["facets"][f]["weight"]) for f in BASE}
     base = sum(n[f] * x[f] for f in POOL)
@@ -161,7 +224,7 @@ def priority_score(k, block):
 
     floors = k.get("floors") or {}
     act = {a["facet"]: a["x"] for a in active}
-    failed = []
+    failed = list(missing)
     for f, floor in floors.items():
         v = mine if f == "composite" else x.get(f, act.get(f))
         if v is not None and v < floor:          # a conditional floor binds only where it applies

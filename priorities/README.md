@@ -35,6 +35,10 @@ conditional:             # multipliers on the rubric's conditional weights
   open_source: 0
 floors:                  # hard minimums -- below one, the provider is excluded
   agent_readiness: 30
+agent_readiness:         # inside Agent Readiness
+  groups:                # multipliers, 1 = as the rubric
+    act_safely: 2
+  must_have: [mcp_server]  # a provider without it is excluded
 dimensions:              # your part of the catalog: -2 to 2, changes order only
   country: { germany: 2 }
   access: { enterprise: -1 }
@@ -50,6 +54,12 @@ itself written as Priorities, and it must reproduce every published composite ex
   no file is invalid just because its numbers don't add up.
 - **Agent Readiness sits beside the facets.** In the Kin Score, Agent Readiness is a separate score
   and is never blended in. A Priority score may blend it in, because it is your number and not the rating.
+- **Agent Readiness has parts.** Its checks fall into six groups: `understand`, `act_safely`, `agent_tools`, `onboard`,
+  `run_and_pay` and `find`. A multiplier from 0 to 3 changes how much a group counts inside Agent Readiness. With every
+  group at 1 the scorer uses the published Agent Readiness score as it is.
+- **Must-haves exclude, like floors.** `must_have` names single Agent Readiness checks. A provider meets one by earning at
+  least 40% of its points, so a file somebody else derived for it does not count. A read-only API meets
+  `idempotency`, `reversibility_documented` and `dry_run_mode`, because it has nothing to retry or undo.
 - **Facets you leave out keep the rubric's proportions,** scaled to the units of the facets you did
   write. A file that only mentions three facets still scores the other three, in the same ratio the
   rubric uses. To ignore a facet, write `0`.
@@ -81,6 +91,16 @@ wc'      = rubric_wc × your multiplier   (Σ capped at 0.5)
 againstc = the peer mean where the rubric re-centres the facet, otherwise base
 ```
 
+When a file changes the group multipliers `m`, `xf` for agent_readiness becomes:
+
+```
+rebuilt(m) = 100 · Σ m_g · earned_g / Σ m_g · possible_g      (checks marked n/a are left out)
+x          = published score · rebuilt(m) / rebuilt(all 1)
+```
+
+Points earned come from the grades a score block publishes. A few authorship discounts are not in those grades, so the
+result is scaled by the provider's own published score. That keeps the default exact.
+
 Both are clamped to 0–100. Which conditional facets apply is read from the block's
 `composite_breakdown`. Older blocks don't have one: the reader rebuilds the regulatory adjustment
 from the block's own rubric (`regime_means`) and carries any remaining difference forward unchanged
@@ -110,8 +130,8 @@ does the same calculation for you, live, across the whole catalog:
 - **Your stack leads.** A result from your stack that properly matches the query comes first: the exact API,
   then other APIs from a provider in your stack. One that does not match gets no lift.
 - **Floors remove providers** below your minimum, except a company you searched for by name.
-- **Every moved result says why:** "in your stack", "strong on access clarity (your priority)", "Germany
-  (your priority)".
+- **Every moved result says why:** "in your stack", "strong on access clarity (your priority)", "safe for agents
+  to retry and undo (your priority)", "Germany (your priority)".
 - **Agents get the same ranking.** REST and MCP search use your saved profile; `stack=none` and
   `priorities=none` turn it off for a request. A one-off file or stack on a request, and the numeric priority
   score, are part of the Access plan. A one-off file is never stored.

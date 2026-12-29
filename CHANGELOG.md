@@ -27,6 +27,18 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.44.1 — 2026-12-29
+
+The Agent Readiness checks get six named groups (roadmap#1375). No check, point, credit, weight or band changes, and no
+score moves.
+
+- **The groups,** each answering one question about an agent using the API: Understand it (37 points), Act safely (37),
+  Agent tools (35), Get in without a person (32), Run and pay (23), Find it (19). Every dimension is in exactly one.
+- **`must_have`** says when a provider meets a check a reader requires: it earns at least 40% of the points. On a read-only
+  API the three write-safety checks are met, because there is nothing to retry or undo.
+- **Why now.** 34 checks and one number is too coarse to act on. [Priorities](priorities/) can now weigh each group and
+  require single checks. Agent Readiness stays a separate score and is still never part of the Kin Score.
+
 ## 0.44.0 — 2026-12-28
 
 Three corrections to how existing checks read their evidence (roadmap#1354, #1340, #1332). No new checks and no facet

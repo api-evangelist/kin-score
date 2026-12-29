@@ -43,6 +43,26 @@
       "propertyNames": { "anyOf": [{ "$ref": "#/$defs/baseFacet" }, { "$ref": "#/$defs/conditionalFacet" }, { "const": "composite" }] },
       "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 }
     },
+    "agent_readiness": {
+      "type": "object",
+      "description": "What inside Agent Readiness matters to you. The ids are the rubric's own (agent_readiness.groups and agent_readiness.dimensions).",
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "object",
+          "description": "Multipliers on each group's share of the Agent Readiness score: 1 = as the rubric, 0 = ignore, 2 = double. All 1 is the published score. They change the value agent_readiness contributes, so they only matter when it has a weight or a floor.",
+          "propertyNames": { "enum": ["understand", "act_safely", "agent_tools", "onboard", "run_and_pay", "find"] },
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 3 }
+        },
+        "must_have": {
+          "type": "array",
+          "description": "Agent Readiness checks a provider has to meet, by dimension id (mcp_server, idempotency). One that misses any of them is excluded, whatever the weights. The rubric's must_have block says what meeting a check means.",
+          "uniqueItems": true,
+          "maxItems": 40,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        }
+      }
+    },
     "dimensions": {
       "type": "object",
       "description": "Which part of the catalog matters to you: values to raise or lower in each browse dimension. Values are the catalog's own slugs. A dimension changes order only. It never changes the priority score and never excludes a provider.",
