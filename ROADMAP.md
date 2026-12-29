@@ -15,6 +15,15 @@ has shipped.
 
 ---
 
+## Status 2026-12-29 — 0.44.1: Agent Readiness in six groups
+
+Shipped: six named groups over the 34 Agent Readiness dimensions, and group weights and must-haves in the Priorities format
+(roadmap#1375, #1376). No score moves.
+
+Next:
+- **Publish the six group scores from the scorer** (roadmap#1378), so pages can show them beside the Kin Score. Readers
+  estimate them from the published grades until then, because authorship discounts are not in those grades.
+
 ## Status 2026-12-28 — 0.44.0: bound auth on the resource's evidence, wallet sign-in, onboarding POSTs
 
 Shipped: `bound` before `served` (roadmap#1354), open wallet sign-in as registration (roadmap#1340), sign-up POSTs
