@@ -42,6 +42,16 @@
       "description": "Hard minimums, 0-100. A provider below any floor is excluded, not down-weighted. A conditional floor only applies where that facet applies.",
       "propertyNames": { "anyOf": [{ "$ref": "#/$defs/baseFacet" }, { "$ref": "#/$defs/conditionalFacet" }, { "const": "composite" }] },
       "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 }
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "Which part of the catalog matters to you: values to raise or lower in each browse dimension. Values are the catalog's own slugs. A dimension changes order only. It never changes the priority score and never excludes a provider.",
+      "propertyNames": { "enum": ["industry", "capability", "area", "tag", "country", "region", "artifact", "access"] },
+      "additionalProperties": {
+        "type": "object",
+        "maxProperties": 50,
+        "additionalProperties": { "type": "integer", "minimum": -2, "maximum": 2, "description": "-2 much lower, -1 lower, 0 no change, 1 higher, 2 much higher." }
+      }
     }
   }
 }

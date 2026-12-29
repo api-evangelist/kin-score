@@ -35,6 +35,9 @@ conditional:             # multipliers on the rubric's conditional weights
   open_source: 0
 floors:                  # hard minimums -- below one, the provider is excluded
   agent_readiness: 30
+dimensions:              # your part of the catalog: -2 to 2, changes order only
+  country: { germany: 2 }
+  access: { enterprise: -1 }
 ```
 
 Schema: [`schema/priorities.schema.json`](../schema/priorities.schema.json).
@@ -57,6 +60,11 @@ itself written as Priorities, and it must reproduce every published composite ex
   share is capped at 0.5.
 - **Floors exclude, weights rank.** "Never show me anything under 40 on operational transparency" is
   a filter, not a preference. A floor on a conditional facet only applies where that facet applies.
+- **Dimensions change order, not the score.** Facets say how good an API has to be for you. Dimensions
+  (`industry`, `capability`, `area`, `tag`, `country`, `region`, `artifact`, `access`) say which part of the
+  catalog is yours. A ranking adds 10 points per level to its quality term. Within one dimension only the
+  strongest raise and the strongest lower count, and the total is capped at 40 either way. The priority
+  score ignores them, so the reference scorer does too.
 - **Pin it to a rubric.** The rubric changes, so `rubric:` records the version the file was written
   against. Facet renames are mapped through the rubric's `emits_as` aliases. A facet added later takes
   its rubric proportion until you give it a weight.
@@ -92,28 +100,23 @@ and any floor that excludes the provider. It is read-only and writes nothing.
 ## Priorities on APIs.io
 
 The format, the math and the reference scorer are open, and anyone can compute a priority score. APIs.io
-does the same calculation for you, live, across the whole catalog, as part of the **Understanding**
-plan:
+does the same calculation for you, live, across the whole catalog:
 
-- **Your profile holds your Priorities and your Stack** (the APIs.json Stack document of the APIs your
-  business depends on). Both are **private by default**, because a stack shows your dependencies.
-- **Search re-ranks by both.** After retrieval, the top candidates are re-ordered:
+- **[Your Priorities](https://apis.io/priorities/) and [your stack](https://apis.io/stack/) are saved to your
+  account,** free on the Learn plan. Both are **private**, because a stack shows your dependencies.
+- **Your priority score takes the Kin Score's place in the ranking.** APIs.io search blends how well a result
+  matches with the provider's Kin Score. With saved Priorities it uses your priority score there, plus
+  your dimensions. Nothing else in the ranking changes, so **the default Priorities give exactly the public order.**
+- **Your stack leads.** A result from your stack that properly matches the query comes first: the exact API,
+  then other APIs from a provider in your stack. One that does not match gets no lift.
+- **Floors remove providers** below your minimum, except a company you searched for by name.
+- **Every moved result says why:** "in your stack", "strong on access clarity (your priority)", "Germany
+  (your priority)".
+- **Agents get the same ranking.** REST and MCP search use your saved profile; `stack=none` and
+  `priorities=none` turn it off for a request. A one-off file or stack on a request, and the numeric priority
+  score, are part of the Access plan. A one-off file is never stored.
 
-  ```
-  final = relevance × stack_boost × (0.7 + 0.3 × priority_score / 100)
-  ```
-
-  `stack_boost` has three tiers: the API is in your stack, the provider is in your stack, or the API
-  connects to something in your stack (capability edges). It is capped, so a weak match from your
-  stack can't outrank a strong match from outside it. Floors filter results before ranking.
-- **Every re-ranked result says why:** "↑ in your stack", "↑ strong on access clarity (your
-  priority)", "excluded: operational transparency below your floor of 40".
-- **Agents get the same ranking.** REST and MCP discovery tools accept `stack` and `priorities`,
-  inline or by profile reference, and use your saved profile when you pass neither. An inline file is
-  applied to that one request and is never stored.
-
-Without the plan you can still see your priority score for any single provider (reading one provider is
-free), and you can run the reference scorer yourself.
+You can see your priority score for any single provider by running the reference scorer yourself.
 
 ## Status
 
