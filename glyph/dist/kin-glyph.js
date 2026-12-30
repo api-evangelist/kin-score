@@ -141,6 +141,8 @@ const DIMENSIONS = [
   { id: 'ratelimit_headers_declared',  label: 'Standard Rate-Limit Headers' },
   // Slot 35, appended 0.45.0 (roadmap#1302) -- same append-only rule as slot 15.
   { id: 'billing_self_service_api',    label: 'Self-Serve Billing API' },
+  // Slot 36, appended 0.46.0 -- same append-only rule as slot 15.
+  { id: 'account_automation',          label: 'Account Access for Automation' },
 ];
 
 /* Grades that mean PARTIAL credit rather than full. 0.6 made seven of the
@@ -176,6 +178,8 @@ const PARTIAL_GRADES = new Set([
   // the other three, rayState() falls through to `return 'full'` and a provider at a quarter
   // credit draws the same ray as one at full.
   'three_quarters', 'half', 'quarter',
+  // 0.46.0 -- account_automation `limited` at 0.5. `open` (1.0) is absent: full credit draws a full ray.
+  'limited',
 ]);
 
 /* off | partial | full — from a bool, a grade string, or a trit char. */
