@@ -131,6 +131,8 @@ export const DIMENSIONS = [
   // Slots 33-34, appended 0.43.0 (roadmap#1238, #1239) -- same append-only rule as slot 15.
   { id: 'per_operation_cost_declared', label: 'Per-Operation Cost' },
   { id: 'ratelimit_headers_declared',  label: 'Standard Rate-Limit Headers' },
+  // Slot 35, appended 0.45.0 (roadmap#1302) -- same append-only rule as slot 15.
+  { id: 'billing_self_service_api',    label: 'Self-Serve Billing API' },
 ];
 
 /* Grades that mean PARTIAL credit rather than full. 0.6 made seven of the

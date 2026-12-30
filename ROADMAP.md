@@ -15,6 +15,21 @@ has shipped.
 
 ---
 
+## Status 2026-12-29 — 0.45.0: Self-Serve Billing API, Agentic Commerce `documented`, per-API contract checks
+
+Shipped: `billing_self_service_api` (roadmap#1302), a document with no live challenge grades `documented` for
+`agentic_commerce` (roadmap#1304), and per-API contract checks on API pages (roadmap#1231). Agent surfaces on SDKs
+(roadmap#1282) stay an adoption number: 29 of 567 SDK-shipping providers (5.1%); revisit above about 15%.
+
+Next:
+- **`billing_declared`** once the `--billing` plans harvest (roadmap#1303) is the default and has run across the
+  3,219 usage-priced providers.
+- **Billing coverage.** 2,146 usage-priced providers have no billing-api file, so the new check is N/A for them;
+  coverage grows as `harvest-billing-api.py` reaches them.
+- **Keyed payment probes** (roadmap#1304, question 3): calling the free first step of each route (x402 quote, ACP
+  checkout create-and-cancel) needs an account key per provider. Until then `self` rests on the unauthenticated
+  challenge probe.
+
 ## Status 2026-12-29 — 0.44.1: Agent Readiness in six groups
 
 Shipped: six named groups over the 34 Agent Readiness dimensions, and group weights and must-haves in the Priorities format
@@ -45,8 +60,8 @@ Next:
   headers live endpoints send, but most APIs send them only on an authenticated response, so an unauthenticated
   probe undercounts. Pair the two once a keyed probe exists; until then only the declaration is scored.
 - **Cost beyond the contract.** Most prices live on pricing pages, not in the spec. The billing-mechanics harvest
-  (roadmap#1303) is the path to crediting declared prepaid controls; roadmap#1302 holds the self-serve billing
-  checks for a later release.
+  (roadmap#1303) is the path to crediting declared prepaid controls. (0.45.0 shipped the self-serve billing API
+  check from roadmap#1302; `billing_declared` is still held.)
 - **Registry drift reaches only assessed open-source providers** (71 with a compared package). It widens as the
   open-source skill re-assesses the catalog with `verify.py`.
 - **Not scored yet:** Arazzo (roadmap#1242; one first-party publisher found) and agent surfaces on SDKs

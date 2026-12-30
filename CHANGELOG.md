@@ -27,6 +27,40 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.45.0 — 2026-12-29
+
+One new Agent Readiness check, one tightened, and API pages that say which contract checks their own document passes
+(roadmap#1302, #1304, #1231). Kin approved all three on 2026-12-29. No facet weight, band cut or regime mean changes,
+and no Kin Score composite moves.
+
+- **Self-Serve Billing API** (`billing_self_service_api`, 2 points, graded, slot 35, group *Run and pay*, roadmap#1302).
+  Can an agent read and set its own spend by API? Asked only of usage-priced providers: a plans file whose
+  `pricing_basis` is `per-call` or `usage-other`. Read from the billing-api file derived from the provider's own
+  OpenAPI (`harvest-billing-api.py`, with the managed-object guard that keeps campaign, card and tenant budgets out).
+  Full credit for a write that sets a spend limit plus a read of cost, balance, usage or the limit itself; partial for
+  one of the two; nothing for a file with neither. **N/A** without a billing-api file, because there absence means
+  "not derived yet", not "measured empty". 37 full (OpenAI, Telnyx, Cloudflare, Google Cloud, Oracle, Koyeb and
+  about 20 agent-era providers), 336 partial, 703 with a file and neither.
+- **`billing_declared` is held.** It would read the plans `billing:` block, which only 69 providers carry while the
+  `--billing` harvest (roadmap#1303) is opt-in. It ships once that harvest is the default.
+- **Agentic Commerce: a document is a declaration** (roadmap#1304). A UCP/ACP discovery document on the provider's own
+  domain with no live payment challenge now grades `documented` (0.50) instead of `self` (1.00). `self` needs the live
+  x402 or MPP challenge itself, on the provider's own domain. 182 providers move, Telnyx among them: its ACP document
+  names `api.telnyx.com`, and every probed route answers 401 with no challenge. A Shopify storefront's UCP still
+  earns `platform` (0.25); the capability is real, and it is the platform's.
+- **Per-API contract checks** (roadmap#1231). The scorer already ran every per-document contract check on every API
+  page's document and kept only "N of M documents pass". It now keeps each document's result, and the API page shows
+  it: "this API's document passes 15 of 18 contract checks" (18 for an OpenAPI page, 5 for AsyncAPI; fewer when a
+  per-operation check does not apply to a document with no operations), with the misses listed. Evidence only:
+  nothing here is a per-API score, and the provider's score does not change.
+
+**What moved** (0.44.1 vs 0.45.0, over the 6,952 providers holding any evidence these changes read; every other
+provider is unchanged by construction): 1,189 Agent Readiness scores, 983 down and 206 up, between -2.5 and +1.0.
+30 agent bands change: 13 agent-ready to agent-aware, 6 agent-native to agent-ready, 6 agent-aware to human-only
+(all six on a document-only `documented` grade), 5 agent-aware to agent-ready (billing partial credit). The downs are
+mostly the 703 usage-priced providers whose billing-api file shows no self-serve control: the dimension now applies to
+them and they earn nothing (-0.2 to -1.1). Cuts unchanged.
+
 ## 0.44.1 — 2026-12-29
 
 The scorer publishes each provider's six group scores in its `agent_readiness` block, as `groups`: 0 to 100 each,
