@@ -8,12 +8,12 @@
 # `reviewed_for` must equal the newest rubric snapshot: bin/sync-rubric-docs.py --check fails otherwise, so a
 # release cannot ship without someone re-reading the scanner's list. DNS-AID sat in this list for weeks before
 # it reached the rubric (#1161); that is what this file exists to stop.
-reviewed_for: 0.44.1
+reviewed_for: 0.45.0
 reviewed_on: '2026-12-29'
 checklists:
   - name: Cloudflare Is It Agent Ready
     url: https://isitagentready.com/
-    source_note: 23 checks, read from the page's "Customize which checks to run" list on 2026-12-06, re-read unchanged on 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-21, 2026-12-28 and 2026-12-29 (display names;
+    source_note: 23 checks, read from the page's "Customize which checks to run" list on 2026-12-06, re-read unchanged on 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-21, 2026-12-28 and 2026-12-29, and again for 0.45.0 on 2026-12-29 (display names;
       the page publishes no identifiers). New since 2026-11-20 -- Search for Agents.
     checks:
       - {check: robots.txt, status: measured, by: [probe-agent-docs.py robots], why: 'presence alone is not an agent signal; its Content-Signal / Content-Usage lines are scored under Content Signals'}
@@ -36,10 +36,10 @@ checklists:
       - {check: WebMCP, status: scored, rubric: [webmcp]}
       - {check: ARD manifest, status: measured, why: 'referenced by the pipeline, single-digit adoption; measure until a spec stabilises (decided 2026-11-20, roadmap#1164)'}
       - {check: Personal Agent Protocol (Poppy), status: measured, by: [harvest-well-known poppy.json], why: 'the census counts 742 hosts, but they are platform-generated: 223 Wix template (/_api/mcp), 192 Shopify template (UCP checkout scopes), 63 web-only stubs; 34 hosts publish one of their own (AT&T, T-Mobile, Mercury, You.com, Unified.to...). Scoring it would rank merchants on their storefront vendor, the agentic_commerce attribution problem. Blocker is attribution, not adoption (re-measured 2026-11-26, roadmap#1189)'}
-      - {check: x402, status: scored, rubric: [agentic_commerce]}
-      - {check: MPP, status: excluded, why: 'Payment HTTP Auth is negotiated in-band per request; the rubric deliberately scores no in-band payment scheme except a live x402 challenge (see agentic_commerce)'}
-      - {check: UCP, status: scored, rubric: [agentic_commerce]}
-      - {check: ACP, status: scored, rubric: [agentic_commerce]}
+      - {check: x402, status: scored, rubric: [agentic_commerce], why: 'a live x402 challenge on the provider''s own domain is the only route to `self` since 0.45.0 (roadmap#1304)'}
+      - {check: MPP, status: scored, rubric: [agentic_commerce], why: 'a live Machine Payments Protocol challenge (`WWW-Authenticate: Payment`) found by the weekly payment-challenge probe counts since 0.32.0, graded like x402; this row said excluded until the 0.45.0 review'}
+      - {check: UCP, status: scored, rubric: [agentic_commerce], grade: documented, why: 'since 0.45.0 an own-domain document with no live challenge earns `documented` (0.50), not `self`; a vendor-hosted one (a Shopify storefront) earns `platform`'}
+      - {check: ACP, status: scored, rubric: [agentic_commerce], grade: documented, why: 'as UCP'}
   - name: Kin Score extras the scanner does not list
     checks:
       - {check: llms.txt, status: scored, rubric: [llms_txt_published]}

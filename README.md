@@ -281,7 +281,7 @@ denominator.
 | **Protected Resource Metadata** | 5 |  |
 | | | *partial credit:* verified 1 · documented 0.5 |
 | **Agentic Commerce Well-Known Document** | 5 |  |
-| | | *partial credit:* self 1 · platform 0.25 |
+| | | *partial credit:* self 1 · documented 0.5 · platform 0.25 |
 | **Pagination** | 5 |  |
 | | | *partial credit:* paginated 1 · partial 0.5 |
 | **Well-Known Catalog** | 4 | Is there an RFC 9727 `api-catalog` linkset? |
@@ -306,11 +306,13 @@ denominator.
 | | | *partial credit:* full 1 · partial 0.5 |
 | **Standard Rate-Limit Headers** | 2 |  |
 | | | *partial credit:* full 1 · partial 0.5 |
+| **Self-Serve Billing API** | 2 |  |
+| | | *partial credit:* full 1 · partial 0.5 |
 | **Markdown Content Negotiation** | 1 |  |
 
-**34 dimensions, 183 points**, normalised to 0–100.
+**35 dimensions, 185 points**, normalised to 0–100.
 
-24 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+25 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -523,7 +525,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.44.1** — published 2026-12-29.
+Current: **0.45.0** — published 2026-12-29.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on
