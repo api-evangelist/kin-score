@@ -15,6 +15,19 @@ has shipped.
 
 ---
 
+## Status 2026-12-30 — 0.46.0: Account Access for Automation
+
+Shipped: `account_automation` (12 points, graded), and a band gate that keeps a provider with a confirmed block, and no
+API route to a credential, out of agent-ready and agent-native.
+
+Next:
+- **Second-day confirmation.** A technical block earns nothing only once two runs on different days agree. Until a
+  second run lands, those providers are N/A. If every block is confirmed, 51 bands go down.
+- **Better sign-in links.** 32 of 120 sampled probes were inconclusive, mostly because the recorded link was not a
+  sign-in page. Those providers stay N/A until the link is corrected.
+- **Re-probing.** A result older than 45 days stops counting, so the probe has to keep running.
+- **More than one network location.** Every result so far comes from one.
+
 ## Status 2026-12-29 — 0.45.0: Self-Serve Billing API, Agentic Commerce `documented`, per-API contract checks
 
 Shipped: `billing_self_service_api` (roadmap#1302), a document with no live challenge grades `documented` for
