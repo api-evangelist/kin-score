@@ -15,6 +15,15 @@ has shipped.
 
 ---
 
+## Status 2026-12-31 — 0.46.2: Usage API reads `/api` paths
+
+Shipped: `usage_api` counts a usage, credits or quota endpoint written behind an `/api` prefix (roadmap#1416). 273
+providers gain the 2 points.
+
+Next:
+- **Price lists that pass as meters.** `/credits/packs` and `/credits/rates` match the optional last segment.
+- **Other scopes.** Usage under billing, workspaces, teams or projects would add about 125 providers; not decided.
+
 ## Status 2026-12-30 — 0.46.0: Account Access for Automation
 
 Shipped: `account_automation` (12 points, graded), and a band gate that keeps a provider with a confirmed block, and no

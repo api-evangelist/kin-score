@@ -27,6 +27,25 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.46.2 — 2026-12-31
+
+A correction to one Agent Readiness check. No new checks, no weight, credit or cut changes, and no Kin Score composite
+moves.
+
+- **Usage API reads paths behind an `/api` prefix (roadmap#1416).** `usage_api` (2 points) matched `/v1/usage` but not
+  `/api/v1/usage`. Whether `/api` sits in the server URL or in the path is a drafting choice, not a difference in what
+  the provider publishes. Both now count. Everything else about the check is unchanged: the OpenAPI must be the
+  provider's own, the operation must be a GET, `/balance` stays out, and absence is N/A.
+
+**What moves** (scorer run on 441 providers, 0.46.0 against 0.46.2): 273 providers go from N/A to full credit, among
+them LaunchDarkly, Prefect and Datadog. 272 Agent Readiness scores rise, by 0.7 on average and 1.2 at most, and none
+fall. Seven agent bands change, all agent-aware to agent-ready. None of the 161 comparison providers moved.
+
+**Known limit, not changed here.** The check accepts one path segment after the usage word, so a few price lists
+(`/credits/packs`, `/credits/rates`) earn it as well. That was true before this release.
+
+The number 0.46.1 is reserved for a separate change to Machine-Readable Auth that was open when this shipped.
+
 ## 0.46.0 — 2026-12-30
 
 One new Agent Readiness check. No facet weight, band cut or regime mean changes, and no Kin Score composite moves.
