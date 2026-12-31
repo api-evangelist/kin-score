@@ -27,6 +27,22 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.46.3 — 2026-12-31
+
+A correction to one Agent Readiness check. No new checks, no weight, credit or cut changes, and no Kin Score composite
+moves.
+
+- **Machine-Readable Auth grades the strongest scheme, not the first.** When a provider's contracts declared both a
+  fixed secret (an API key or bearer token) and OAuth or OpenID Connect, `auth_clarity` was decided by whichever was
+  listed first: `bearer` (0.35) or `negotiable` (0.75). Now OAuth or OpenID Connect counts wherever it is listed.
+  Mutual TLS and signed requests still grade `bound`, a served discovery document still outranks a declared scheme, and
+  OAuth with only the implicit or password flow still doesn't count as `negotiable`.
+
+**What moves** (scorer run on 1,198 providers whose contracts declare OAuth or OpenID Connect and another method): 214
+go from `bearer` to `negotiable`, each up 2.3 to 3.1 Agent Readiness points. Seventeen agent bands change, all up: 14 to
+agent-ready and 3 to agent-native. The 214 were scored again on top of 0.46.2 with the same result. 214 is a minimum:
+143 more candidates had no provider page to score.
+
 ## 0.46.2 — 2026-12-31
 
 A correction to one Agent Readiness check. No new checks, no weight, credit or cut changes, and no Kin Score composite
@@ -44,7 +60,7 @@ fall. Seven agent bands change, all agent-aware to agent-ready. None of the 161 
 **Known limit, not changed here.** The check accepts one path segment after the usage word, so a few price lists
 (`/credits/packs`, `/credits/rates`) earn it as well. That was true before this release.
 
-The number 0.46.1 is reserved for a separate change to Machine-Readable Auth that was open when this shipped.
+There is no 0.46.1. That number was held by the Machine-Readable Auth change, which shipped as 0.46.3.
 
 ## 0.46.0 — 2026-12-30
 

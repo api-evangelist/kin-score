@@ -15,6 +15,11 @@ has shipped.
 
 ---
 
+## Status 2026-12-31 — 0.46.3: Machine-Readable Auth grades the strongest scheme
+
+Shipped: `auth_clarity` no longer depends on the order a contract lists its sign-in schemes in. 214 providers go from
+`bearer` to `negotiable`.
+
 ## Status 2026-12-31 — 0.46.2: Usage API reads `/api` paths
 
 Shipped: `usage_api` counts a usage, credits or quota endpoint written behind an `/api` prefix (roadmap#1416). 273
