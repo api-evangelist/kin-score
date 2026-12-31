@@ -27,6 +27,36 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.46.0 — 2026-12-30
+
+One new Agent Readiness check. No facet weight, band cut or regime mean changes, and no Kin Score composite moves.
+
+- **Account Access for Automation** (`account_automation`, 12 points, graded, slot 36, group *Get in without a person*).
+  Can a customer's own automation reach the pages where accounts and keys are managed? Wherever a provider has no API
+  for it, creating, rotating and revoking keys happens there. The provider's sign-in page is loaded in a stock browser,
+  with no sign-in, no stealth and no CAPTCHA solving. Twelve points puts it level with the MCP server, second only to a
+  machine-readable contract.
+  - **`open` (1.00):** the sign-in page loads in an ordinary automated browser.
+  - **`limited` (0.50):** it loads only in a normal browser window, or it is blocked and an agent can register for a
+    credential by API.
+  - **Nothing:** it is blocked and there is no such route. A technical block counts only after two runs on different
+    days agree. Reviewed terms that prohibit automation count the same as a technical block.
+  - **N/A:** not probed, inconclusive, blocked in one run only, or last probed more than 45 days ago.
+  - **Also N/A without a machine-readable contract.** A sign-in page that loads does not make a company with no API
+    description usable by an agent. Without this rule about 2,400 providers would have left human-only on that alone.
+- **A confirmed block caps the band.** A provider that earns nothing here cannot band agent-ready or agent-native,
+  because an agent there needs a person at the first step. It bands agent-aware at most, and `band_gated_from` names
+  the band its score alone would have earned. The agent-native and agent-ready gates now chain. N/A and `limited` pass.
+
+**Limits of the evidence.** The probe runs from one network location. Of 120 random providers with a sign-in link, 82
+were open, 3 loaded only in a normal window, 3 were blocked in both, and 32 were inconclusive, mostly because the link
+was not a sign-in page.
+
+**What is expected to move** (an estimate from the 2026-12-16 catalog, not a scorer run): about 6,100 Agent Readiness
+scores, +4.4 on average, between -3.3 and +7.6. About 1,040 agent bands change: 720 agent-aware to agent-ready, 322
+agent-ready to agent-native, and one down. If a second day confirms every technical block, 51 go down instead of one:
+44 from agent-ready and 7 from agent-native, all to agent-aware. Cuts unchanged.
+
 ## 0.45.0 — 2026-12-29
 
 One new Agent Readiness check, one tightened, and API pages that say which contract checks their own document passes

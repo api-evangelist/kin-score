@@ -252,6 +252,8 @@ denominator.
 | **Machine-Readable Contract** | 18 | Is there an OpenAPI contract to drive at all? |
 | **MCP Server** | 12 | Is there a live Model Context Protocol surface — *probed*, not pointed at? |
 | | | *partial credit:* verified 1 · templated 0.6 · documented 0.4 · platform 0.25 |
+| **Account Access for Automation** | 12 |  |
+| | | *partial credit:* open 1 · limited 0.5 |
 | **Agentic Access Contract** | 10 | Are operations classified by action-class, consequence and escalation? |
 | **Machine-Readable Auth** | 10 | Can auth be negotiated without reading prose? |
 | | | *partial credit:* bound 1 · open 1 · served 0.9 · negotiable 0.75 · bearer 0.35 |
@@ -310,9 +312,9 @@ denominator.
 | | | *partial credit:* full 1 · partial 0.5 |
 | **Markdown Content Negotiation** | 1 |  |
 
-**35 dimensions, 185 points**, normalised to 0–100.
+**36 dimensions, 197 points**, normalised to 0–100.
 
-25 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+26 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -525,7 +527,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.45.0** — published 2026-12-29.
+Current: **0.46.0** — published 2026-12-29.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on
