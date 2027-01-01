@@ -15,6 +15,17 @@ has shipped.
 
 ---
 
+## Status 2027-01-01 — 0.47.0: Operational APIs
+
+Shipped: five Agent Readiness checks for running an integration (health, credential identity, self-served OpenAPI,
+key lifecycle, webhook operations) and a `configured` grade for Rate Limit Signal (roadmap#1417 to #1422). 103 agent
+bands rise.
+
+Next:
+- **Verified self-served OpenAPI.** Fetch the advertised contract path live and grade `verified` when it parses.
+- **Operational API probes.** Health and whoami endpoints are read from contracts only; a live probe would
+  confirm them.
+
 ## Status 2026-12-31 — 0.46.3: Machine-Readable Auth grades the strongest scheme
 
 Shipped: `auth_clarity` no longer depends on the order a contract lists its sign-in schemes in. 214 providers go from
