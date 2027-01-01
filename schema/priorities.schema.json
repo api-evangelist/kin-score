@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/api-evangelist/kin-score/schema/priorities.schema.json",
   "title": "Priorities",
-  "description": "Your priorities over the Kin Score: relative weights for each Kin Score facet plus Agent Readiness, multipliers for the conditional facets, and optional floors. Applied to a provider's published score block it yields that provider's priority score -- the Kin Score as you weigh it. priorities 0.1.",
+  "description": "Your priorities over the Kin Score: relative weights for each Kin Score facet plus Agent Readiness, multipliers for the conditional facets, and optional floors and must-haves. Applied to a provider's published score block it yields that provider's priority score -- the Kin Score as you weigh it. priorities 0.2 (0.1 files stay valid).",
   "type": "object",
   "required": ["priorities", "rubric"],
   "additionalProperties": false,
@@ -17,7 +17,7 @@
     }
   },
   "properties": {
-    "priorities": { "const": "0.1", "description": "Version of this format." },
+    "priorities": { "enum": ["0.1", "0.2"], "description": "Version of this format. 0.2 adds `checks`." },
     "name": { "type": "string", "maxLength": 120 },
     "description": { "type": "string", "maxLength": 1000 },
     "rubric": {
@@ -59,6 +59,19 @@
           "description": "Agent Readiness checks a provider has to meet, by dimension id (mcp_server, idempotency). One that misses any of them is excluded, whatever the weights. The rubric's must_have block says what meeting a check means.",
           "uniqueItems": true,
           "maxItems": 40,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "description": "priorities 0.2. Kin Score checks a provider has to have earned, by the rubric's own check ids (scoring.yml artifacts.*.checks[].id; /v1/ratings/rubric lists them). A provider that has not earned one is excluded, whatever the weights, the same way agent_readiness.must_have works. Partial credit is not earned, and neither is a check that does not apply to the provider. There are no per-check weights.",
+      "additionalProperties": false,
+      "properties": {
+        "must_have": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 20,
           "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
         }
       }

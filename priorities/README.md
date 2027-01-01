@@ -19,7 +19,7 @@ Each reader gets their own priority score.
 ## The file
 
 ```yaml
-priorities: "0.1"
+priorities: "0.2"
 name: Agent builder
 rubric: "0.30.0"
 weights:                 # relative -- any non-negative numbers, renormalized to 1
@@ -39,6 +39,8 @@ agent_readiness:         # inside Agent Readiness
   groups:                # multipliers, 1 = as the rubric
     act_safely: 2
   must_have: [mcp_server]  # a provider without it is excluded
+checks:                  # Kin Score checks (0.2)
+  must_have: [change_log_present]  # excluded unless earned
 dimensions:              # your part of the catalog: -2 to 2, changes order only
   country: { germany: 2 }
   access: { enterprise: -1 }
@@ -60,6 +62,11 @@ itself written as Priorities, and it must reproduce every published composite ex
 - **Must-haves exclude, like floors.** `must_have` names single Agent Readiness checks. A provider meets one by earning at
   least 40% of its points, so a file somebody else derived for it does not count. A read-only API meets
   `idempotency`, `reversibility_documented` and `dry_run_mode`, because it has nothing to retry or undo.
+- **Kin Score checks can be must-haves too (0.2).** `checks.must_have` names checks by the rubric's own ids
+  (`/v1/ratings/rubric` lists them). A provider meets one only by EARNING it: partial credit does not count,
+  and neither does a check that does not apply to it. A provider whose checks file cannot tell earned from
+  not-applicable is not shown to meet it, so it does not pass. There are no per-check weights: a check
+  either matters enough to require or it counts through its facet.
 - **Facets you leave out keep the rubric's proportions,** scaled to the units of the facets you did
   write. A file that only mentions three facets still scores the other three, in the same ratio the
   rubric uses. To ignore a facet, write `0`.
@@ -140,7 +147,8 @@ You can see your priority score for any single provider by running the reference
 
 ## Status
 
-`priorities: "0.1"`: draft. The format may change before 1.0. The `--check` fixtures are five real
+`priorities: "0.2"`: draft, adding `checks.must_have` (roadmap#1372). A 0.1 file is still valid and means
+the same thing. The format may change before 1.0. The `--check` fixtures are five real
 provider records (Stripe, Twilio, GitHub, Plaid, Arena AI under rubric 0.28.1, taken from
 `api-search/providers/_providers/`, each with a `composite_breakdown`) and one block marked
 synthetic in the 0.30.0 shape. The default preset reproduces all six composites exactly.

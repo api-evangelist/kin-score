@@ -8,7 +8,8 @@ and whether a floor excludes it. Read-only: it writes nothing anywhere.
     bin/priorities.py priorities/examples/agent-builder.yml block.yml [block.yml ...]
     bin/priorities.py --check            # every example + fixture; kin-score.yml must reproduce
 
-A block is the provider record's `score:` + `agent_readiness:` (YAML or JSON).
+A block is the provider record's `score:` + `agent_readiness:` (YAML or JSON), plus -- for
+`checks.must_have` (priorities 0.2) -- the provider's `kin_checks:` (all/<slug>/kin/checks-*.yml).
 
 The arithmetic is the scorer's own (api-search/signals/score.rb, composite):
 
@@ -237,8 +238,31 @@ def priority_score(k, block):
         if v is not None and v < floor:          # a conditional floor binds only where it applies
             failed.append(f"{f} {v:.1f} < {floor}")
 
+    failed += check_must_haves(k, block)
+
     return {"priority_score": round(mine, 1), "kin_score": score.get("composite"),
             "reproduced": round(reproduced, 1), "excluded": failed, "why": why, "notes": notes}
+
+
+def check_must_haves(k, block):
+    """priorities 0.2: Kin Score checks a provider has to have EARNED. Read from the provider's kin_checks
+    file, which lists every missed or partial check and, since roadmap#348, the ids that did not apply.
+    Earned = none of those. A file without the N/A ids cannot tell earned from not-applicable, and a
+    block without the file cannot tell anything: either way the check is not shown to be earned, so it
+    does not pass."""
+    want = ((k.get("checks") or {}).get("must_have")) or []
+    if not want:
+        return []
+    kc = block.get("kin_checks") or {}
+    na = kc.get("na")
+    not_earned = {r.get("id") for r in kc.get("checks") or [] if r.get("status") in ("missed", "partial")}
+    out = []
+    for cid in want:
+        if not isinstance(na, list):
+            out.append(f"check {cid}: not known (no checks file with N/A ids)")
+        elif cid in not_earned or cid in na:
+            out.append(f"check {cid}: not earned")
+    return out
 
 
 def report(name, r):
