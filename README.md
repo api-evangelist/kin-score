@@ -268,7 +268,7 @@ denominator.
 | **Request/Response Examples** | 7 | Can an agent learn a payload shape before its first call? |
 | | | *partial credit:* verified 1 · partial 0.5 · documented 0.25 |
 | **Rate-Limit Signaling** | 7 | Does it surface live rate-limit state in response headers? |
-| | | *partial credit:* verified 1 · documented 0.5 · derived 0.125 |
+| | | *partial credit:* verified 1 · configured 0.75 · documented 0.5 · derived 0.125 |
 | **Documented Reversibility** | 6 | Can the action be taken back, and within what window? |
 | | | *partial credit:* verified 1 · documented 0.4 |
 | **Typed Event Surface** | 6 | Is the webhook/event surface described by a contract? |
@@ -293,6 +293,8 @@ denominator.
 | **Distinct Operations** | 3 |  |
 | | | *partial credit:* distinct 1 · mostly 0.5 |
 | **Onboarding Descriptor Published** | 3 |  |
+| **Key Lifecycle API** | 3 |  |
+| | | *partial credit:* full 1 · most 0.67 · partial 0.33 |
 | **DNS-AID Agent Index** | 2 |  |
 | **Unattended Agent Grants** | 2 |  |
 | | | *partial credit:* served 1 · documented 0.5 |
@@ -310,11 +312,18 @@ denominator.
 | | | *partial credit:* full 1 · partial 0.5 |
 | **Self-Serve Billing API** | 2 |  |
 | | | *partial credit:* full 1 · partial 0.5 |
+| **Health Endpoint** | 2 |  |
+| **Credential Self-Description** | 2 |  |
+| | | *partial credit:* credential 1 · identity 0.5 |
+| **Self-Served OpenAPI** | 2 |  |
+| | | *partial credit:* verified 1 · documented 0.5 |
+| **Webhook Operations** | 2 |  |
+| | | *partial credit:* full 1 · most 0.67 · partial 0.33 |
 | **Markdown Content Negotiation** | 1 |  |
 
-**36 dimensions, 197 points**, normalised to 0–100.
+**41 dimensions, 208 points**, normalised to 0–100.
 
-26 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
+30 dimensions award **partial credit**: the multiplier beside each tier is applied to the dimension's points, so a tier at 0.25 on a 12‑point dimension earns 3. A dimension with no tiers listed is all‑or‑nothing.
 <!-- kin-score:agent-dimensions:end -->
 
 **`reversibility_documented` is the 0.12 addition**, and it was preferred over a consequence
@@ -527,7 +536,7 @@ The rubric is a living argument and is versioned (`schema_version`). Published s
 in [`ROADMAP.md`](ROADMAP.md).
 
 <!-- kin-score:version:start -->
-Current: **0.46.3** — published 2026-12-31.
+Current: **0.47.0** — published 2026-12-31.
 <!-- kin-score:version:end -->
 
 A score is only interpretable against the rubric that produced it, so `schema_version` is stamped on

@@ -27,6 +27,32 @@ Kin signed off draft 1 as a design, with three edits:
 
 No provider number moves; the layer carries no weight until it has been stable across several weekly releases.
 
+## 0.47.0 — 2027-01-01
+
+Five new Agent Readiness checks for operational APIs: the calls an agent needs to keep running an integration after
+it has been set up (roadmap#1417 to #1422, epic #1423). All are additive. A provider whose first-party contracts do not
+show the operation is marked not applicable, not failed. No composite weights, facet checks or band cuts change.
+
+- **Health API** (`health_api`, 2 points): a health or status endpoint an agent can poll.
+- **Credential and Identity API** (`credential_identity_api`, 2 points): an endpoint that tells the caller which
+  credential (1.0) or which account (0.5, a whoami) it is using.
+- **Self-served OpenAPI** (`openapi_self_served`, 2 points): the API serves its own contract from one of its own paths
+  (`documented`, 0.5; `verified` is reserved for a later live probe).
+- **Key Lifecycle API** (`key_lifecycle_api`, 3 points): the caller's API keys can be created, revoked and rotated
+  through the API. All three earns full credit, two earns most (0.67), and revoke or rotate alone earns partial (0.33).
+  Creating a key on its own is not graded here. Keys under a project count, except on localization APIs, where a
+  project's keys are translation strings.
+- **Webhook Operations** (`webhook_operations`, 2 points): a webhook can be tested, its deliveries listed and a
+  delivery replayed. Graded the same way.
+- **Rate Limit Signal** gains a `configured` grade (0.75) for an endpoint that reports the caller's live limits.
+
+**What moves** (candidate scorer against the 0.46.3 run, 64,086 providers): 2,701 earn Health API; 287 credential
+and 1,766 identity; 573 Self-served OpenAPI; Key Lifecycle 118 full, 683 most, 80 partial; Webhook Operations 157 full,
+241 most, 484 partial. Agent Readiness rises for 3,939 providers. It falls slightly for 700, because a partial grade
+counts the new check at part credit (the largest fall is 1.2 points). 103 agent bands move up (88 aware to ready, 15
+ready to native), and none move down. Composite Kin Scores do not change. The new code was also run on the 0.46.3
+rubric, and every difference from the baseline traced to data written during the run.
+
 ## 0.46.3 — 2026-12-31
 
 A correction to one Agent Readiness check. No new checks, no weight, credit or cut changes, and no Kin Score composite
