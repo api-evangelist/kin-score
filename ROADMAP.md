@@ -46,12 +46,13 @@ Shipped: `account_automation` (12 points, graded), and a band gate that keeps a 
 API route to a credential, out of agent-ready and agent-native.
 
 Next:
-- **Second-day confirmation.** A technical block earns nothing only once two runs on different days agree. Until a
-  second run lands, those providers are N/A. If every block is confirmed, 51 bands go down.
+- **Second-day confirmation: done 2027-01-02.** 149 of 227 rechecked providers are confirmed blocked, and 75 are
+  inconclusive and stay N/A. A block now also needs proof of an anti-bot system or a human check. About 38 bands are
+  expected to go down at the next scoring pass, not 51.
 - **Better sign-in links.** 32 of 120 sampled probes were inconclusive, mostly because the recorded link was not a
   sign-in page. Those providers stay N/A until the link is corrected.
 - **Re-probing.** A result older than 45 days stops counting, so the probe has to keep running.
-- **More than one network location.** Every result so far comes from one.
+- **More than one network location.** Every result so far comes from one, including both runs behind each confirmed block.
 
 ## Status 2026-12-29 — 0.45.0: Self-Serve Billing API, Agentic Commerce `documented`, per-API contract checks
 
