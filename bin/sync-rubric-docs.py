@@ -114,6 +114,7 @@ def _conditional_when(fid, rubric):
 
 DIMENSION_QUESTION = {
     "spec_presence": "Is there an OpenAPI contract to drive at all?",
+    "account_automation": "Can a customer's own automation reach the pages where accounts and keys are managed?",
     "mcp_server": "Is there a live Model Context Protocol surface — *probed*, not pointed at?",
     "agentic_access": "Are operations classified by action-class, consequence and escalation?",
     "auth_clarity": "Can auth be negotiated without reading prose?",

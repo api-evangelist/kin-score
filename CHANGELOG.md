@@ -118,6 +118,18 @@ scores, +4.4 on average, between -3.3 and +7.6. About 1,040 agent bands change: 
 agent-ready to agent-native, and one down. If a second day confirms every technical block, 51 go down instead of one:
 44 from agent-ready and 7 from agent-native, all to agent-aware. Cuts unchanged.
 
+**Update 2027-01-02: the second-day check has run.** The rubric is unchanged. The probe now asks for more evidence:
+
+- **A refusal needs proof.** An error status alone no longer counts as a block, because paused, offline and private
+  sites return the same codes. The page or its headers must show an anti-bot system or a human check.
+- **Result.** Of 227 providers rechecked, 149 are confirmed blocked, 75 are inconclusive and stay N/A, 2 loaded only in
+  a normal window, and 1 loaded normally.
+- **What the 149 earn.** 50 have no machine-readable contract, so they stay N/A. 35 let an agent register for a
+  credential by API, so they earn half. 64 earn nothing.
+- **Bands.** 38 of those 64 go down to agent-aware: 31 from agent-ready and 7 from agent-native. This replaces the 51
+  above. It is an estimate from provider pages scored on 0.42.1, not a scorer run.
+- **Still one network location.** Both runs came from the same one, so a block may be specific to it.
+
 ## 0.45.0 — 2026-12-29
 
 One new Agent Readiness check, one tightened, and API pages that say which contract checks their own document passes

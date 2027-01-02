@@ -252,7 +252,7 @@ denominator.
 | **Machine-Readable Contract** | 18 | Is there an OpenAPI contract to drive at all? |
 | **MCP Server** | 12 | Is there a live Model Context Protocol surface — *probed*, not pointed at? |
 | | | *partial credit:* verified 1 · templated 0.6 · documented 0.4 · platform 0.25 |
-| **Account Access for Automation** | 12 |  |
+| **Account Access for Automation** | 12 | Can a customer's own automation reach the pages where accounts and keys are managed? |
 | | | *partial credit:* open 1 · limited 0.5 |
 | **Agentic Access Contract** | 10 | Are operations classified by action-class, consequence and escalation? |
 | **Machine-Readable Auth** | 10 | Can auth be negotiated without reading prose? |
